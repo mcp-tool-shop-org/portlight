@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "9cce12a4c31a5cc2a24ebcc82f1b672b6e5da27d88e2384dbf9e906b2a329739",
+          "hash": "e4e0ea4140a9e08b1280e3b9e0bf391b2cd0635c073f5a55dddbc50fd0ee678d",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -82,6 +82,26 @@
       "files": [
         {
           "hash": "b6dd676d75cccefd790631672f3d2805efbf7e501e7a1af73f777598cda0ddf7",
+          "importNames": [
+            {
+              "form": "require",
+              "line": 13,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/npm-launcher",
+              "specifier": "@mcptoolshop/npm-launcher/bin/mcptoolshop-launch.js",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/%40mcptoolshop/npm-launcher"
+            }
+          ],
           "path": "bin/portlight.js"
         }
       ],
@@ -271,19 +291,103 @@
       "files": [
         {
           "hash": "8d8e730c9eeeaa45783a5f797c546565ae8ab2ef77270f9e0f4d1f7668a3677b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/astro",
+              "specifier": "astro/config",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40tailwindcss/vite",
+              "specifier": "@tailwindcss/vite",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40tailwindcss/vite"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/astro"
+            }
+          ],
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "1d49629e5f03ae8ba70585ba2756a6ea4508451b99abb408248448a685034f09",
+          "hash": "471230a6f8657444375171897cf7361b8b39d0071bb96f1a43bcd59ff8874998",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "1893b62a8f7348d925e8b31cbae9acb1c2096c67916ec9c2831b1295c88ba420",
+          "hash": "63a61399952881dd17c519861ed0f6b679428904685fe28e95b847e10d8ce458",
           "path": "site/package.json"
         },
         {
           "constantOnly": true,
           "hash": "34b036603793e4eb4bfad87e1fd7f851a84fef6a762257a3b2dc1411983d26df",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "docsLoader"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/loaders",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "docsSchema"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/schema",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
           "path": "site/src/content.config.ts"
         },
         {
@@ -324,6 +428,92 @@
         },
         {
           "hash": "391533713539035d3c92282579d43de0f137067867fdb502d7eaea3c74601d2a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/BaseLayout.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Hero.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Section.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/FeatureGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/DataTable.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/CodeCardGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/ApiList.astro",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "site/src/styles/global.css",
             "site/src/site-config.ts"
@@ -332,11 +522,38 @@
             "site/src/site-config.ts",
             "site/src/styles/global.css"
           ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/pages/index.astro"
         },
         {
           "constantOnly": true,
           "hash": "37339e4b1ffbd6a7f7e02e9b868ddbf67f5f6833f6ea18f3dcfa3b0ba3b3c1d4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "SiteConfig",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme",
+              "typeOnly": true
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/site-config.ts"
         },
         {
@@ -11404,6 +11621,7 @@
             "src/portlight/balance/types.py"
           ],
           "path": "tests/balance/test_captain_parity.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11412,7 +11630,8 @@
             "src/portlight/balance/runner.py",
             "src/portlight/balance/types.py"
           ],
-          "path": "tests/balance/test_finance_infra.py"
+          "path": "tests/balance/test_finance_infra.py",
+          "pytestStyle": true
         },
         {
           "hash": "0d60a11dbef52f19ae32f1dad132e0d683840be0b5013570d57a4e3dbb797f6d",
@@ -11429,6 +11648,7 @@
             "src/portlight/balance/types.py"
           ],
           "path": "tests/balance/test_scenarios.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11438,7 +11658,8 @@
             "src/portlight/balance/runner.py",
             "src/portlight/balance/types.py"
           ],
-          "path": "tests/balance/test_victory_paths.py"
+          "path": "tests/balance/test_victory_paths.py",
+          "pytestStyle": true
         },
         {
           "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -11457,6 +11678,7 @@
             "src/portlight/stress/scenarios.py"
           ],
           "path": "tests/stress/test_campaign_under_stress.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11470,7 +11692,8 @@
             "src/portlight/stress/invariants.py",
             "src/portlight/stress/types.py"
           ],
-          "path": "tests/stress/test_invariants.py"
+          "path": "tests/stress/test_invariants.py",
+          "pytestStyle": true
         },
         {
           "hash": "1319170782f43eceb3d4e33cd1be667780bdee7e74b5eab27d2d33bd52c95eeb",
@@ -11483,7 +11706,8 @@
             "src/portlight/stress/runner.py",
             "src/portlight/stress/scenarios.py"
           ],
-          "path": "tests/stress/test_save_load_crisis.py"
+          "path": "tests/stress/test_save_load_crisis.py",
+          "pytestStyle": true
         },
         {
           "hash": "9451b7e883d350ed9b5b24800f09112344dd9717f712aa1292d819b413596fd4",
@@ -11494,6 +11718,7 @@
             "src/portlight/stress/types.py"
           ],
           "path": "tests/stress/test_scenarios.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11502,7 +11727,8 @@
             "src/portlight/content/armor.py",
             "src/portlight/engine/combat.py"
           ],
-          "path": "tests/test_armor.py"
+          "path": "tests/test_armor.py",
+          "pytestStyle": true
         },
         {
           "hash": "10c50d14f681a92dec9f5734c4f730c1d99c3e7a8ee958577b92a22be9c718ce",
@@ -11520,7 +11746,8 @@
             "src/portlight/engine/skill_engine.py",
             "src/portlight/engine/weapon_quality.py"
           ],
-          "path": "tests/test_blacksmith_skill.py"
+          "path": "tests/test_blacksmith_skill.py",
+          "pytestStyle": true
         },
         {
           "hash": "32b0fc6d4bff7c892fc07bc85c44fec5e5ee78e9bca32b2fe62e91e5fe5046bb",
@@ -11530,7 +11757,8 @@
             "src/portlight/engine/captain_identity.py",
             "src/portlight/engine/captain_memory.py"
           ],
-          "path": "tests/test_bounty.py"
+          "path": "tests/test_bounty.py",
+          "pytestStyle": true
         },
         {
           "hash": "cb1c8868d3d6f3612415e29bf8c4f607abcce4a6e8a6beace1bce023c53edd8b",
@@ -11539,7 +11767,8 @@
             "src/portlight/engine/contracts.py",
             "src/portlight/engine/voyage.py"
           ],
-          "path": "tests/test_breach.py"
+          "path": "tests/test_breach.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -11575,6 +11804,7 @@
             "src/portlight/receipts/models.py"
           ],
           "path": "tests/test_brokers_licenses.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11602,6 +11832,7 @@
             "src/portlight/engine/sea_culture_engine.py"
           ],
           "path": "tests/test_bugfixes.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11630,7 +11861,8 @@
             "src/portlight/engine/save.py",
             "src/portlight/receipts/models.py"
           ],
-          "path": "tests/test_campaign.py"
+          "path": "tests/test_campaign.py",
+          "pytestStyle": true
         },
         {
           "hash": "bc43f4166f2735d6a47b2e32f6da28a3b4f15dfa8c20bff40ff5665ba423d93a",
@@ -11656,7 +11888,8 @@
             "src/portlight/engine/save.py",
             "src/portlight/engine/voyage.py"
           ],
-          "path": "tests/test_captain_identity.py"
+          "path": "tests/test_captain_identity.py",
+          "pytestStyle": true
         },
         {
           "hash": "0bcb23b48e60f15b098ffe94b99af9dd7e8818472284975af697b9d48fab52d3",
@@ -11665,7 +11898,8 @@
             "src/portlight/engine/models.py",
             "src/portlight/engine/save.py"
           ],
-          "path": "tests/test_captain_memory.py"
+          "path": "tests/test_captain_memory.py",
+          "pytestStyle": true
         },
         {
           "hash": "9b5c476e6a9175587134fb853feb033e8bbfcee7cd04e5e4976f9add3bb32e4f",
@@ -11683,7 +11917,8 @@
             "src/portlight/app/views.py",
             "src/portlight/engine/captain_identity.py"
           ],
-          "path": "tests/test_captain_select.py"
+          "path": "tests/test_captain_select.py",
+          "pytestStyle": true
         },
         {
           "hash": "631e565b79470b2c65e3235d25a322fb46ecb94ab210dac2114870105e7a70d0",
@@ -11692,7 +11927,8 @@
             "src/portlight/engine/companion_engine.py",
             "src/portlight/engine/save.py"
           ],
-          "path": "tests/test_companions.py"
+          "path": "tests/test_companions.py",
+          "pytestStyle": true
         },
         {
           "hash": "c8ea1c6d7675ac23c9847cd12ff0f7c424c4c092b5ac2f3bf63291a93dc388a0",
@@ -11704,7 +11940,8 @@
             "src/portlight/engine/models.py",
             "src/portlight/receipts/models.py"
           ],
-          "path": "tests/test_consequences.py"
+          "path": "tests/test_consequences.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -11738,6 +11975,7 @@
             "src/portlight/engine/save.py"
           ],
           "path": "tests/test_contracts.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11754,7 +11992,8 @@
             "src/portlight/engine/models.py",
             "src/portlight/engine/voyage.py"
           ],
-          "path": "tests/test_convoy.py"
+          "path": "tests/test_convoy.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -11787,6 +12026,7 @@
             "src/portlight/receipts/models.py"
           ],
           "path": "tests/test_credit.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11809,7 +12049,8 @@
             "src/portlight/engine/save.py",
             "src/portlight/engine/ship_stats.py"
           ],
-          "path": "tests/test_crew_roles.py"
+          "path": "tests/test_crew_roles.py",
+          "pytestStyle": true
         },
         {
           "hash": "6e658064e3aa3fb71b3ab4cf0b26609001fd45f188f5143a235ed2665a50c548",
@@ -11817,7 +12058,8 @@
             "src/portlight/content/cross_port_networks.py",
             "src/portlight/content/ports.py"
           ],
-          "path": "tests/test_cross_port_networks.py"
+          "path": "tests/test_cross_port_networks.py",
+          "pytestStyle": true
         },
         {
           "hash": "212b45b9c684f32f98b4dee7cd410ad28a764cb4c4fb6a43a30e63ffe2186c31",
@@ -11830,7 +12072,8 @@
             "src/portlight/engine/models.py",
             "src/portlight/engine/narrative.py"
           ],
-          "path": "tests/test_culture.py"
+          "path": "tests/test_culture.py",
+          "pytestStyle": true
         },
         {
           "hash": "0144ed6dde6cba0fac1ae2708575ca178fc428763cc63db39518ec186f9e7cb2",
@@ -11844,7 +12087,8 @@
             "src/portlight/engine/captain_identity.py",
             "src/portlight/engine/custom_captain.py"
           ],
-          "path": "tests/test_custom_captain.py"
+          "path": "tests/test_custom_captain.py",
+          "pytestStyle": true
         },
         {
           "hash": "4d7817f64d6fb32e0a90f26c6d35286edc63b4b9329a7482d4515680da490af3",
@@ -11856,7 +12100,8 @@
             "src/portlight/engine/voyage.py",
             "src/portlight/receipts/models.py"
           ],
-          "path": "tests/test_depth.py"
+          "path": "tests/test_depth.py",
+          "pytestStyle": true
         },
         {
           "hash": "3ebfc7a8d0e22070d3c61651b8ea1f6d6c852e358d8b817fdb26c27988c9cb82",
@@ -11884,7 +12129,8 @@
             "src/portlight/engine/voyage.py",
             "src/portlight/receipts/models.py"
           ],
-          "path": "tests/test_dogfood_fixes.py"
+          "path": "tests/test_dogfood_fixes.py",
+          "pytestStyle": true
         },
         {
           "hash": "5eb6f8280d401488371dd1a220126ba81b08abd49485efb6fc4fdfbbdf50ebfb",
@@ -11908,7 +12154,8 @@
             "src/portlight/engine/voyage.py",
             "src/portlight/receipts/models.py"
           ],
-          "path": "tests/test_economy.py"
+          "path": "tests/test_economy.py",
+          "pytestStyle": true
         },
         {
           "hash": "884298aa78ef5c443974c53b1fa4ca3382bbc2dd13d6475d431c211ec5556cc3",
@@ -11918,6 +12165,7 @@
             "src/portlight/engine/save.py"
           ],
           "path": "tests/test_encounter_flow.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11927,7 +12175,8 @@
             "src/portlight/engine/narrative.py",
             "src/portlight/engine/underworld.py"
           ],
-          "path": "tests/test_faction_politics.py"
+          "path": "tests/test_faction_politics.py",
+          "pytestStyle": true
         },
         {
           "hash": "168383334d751e4a5035e4d3d0ae9f548a088b96449e0a48891f34ed695ce222",
@@ -11936,6 +12185,7 @@
             "src/portlight/engine/training.py"
           ],
           "path": "tests/test_fighting_styles.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -11954,7 +12204,8 @@
             "src/portlight/engine/models.py",
             "src/portlight/engine/save.py"
           ],
-          "path": "tests/test_fleet.py"
+          "path": "tests/test_fleet.py",
+          "pytestStyle": true
         },
         {
           "hash": "8224f14fc6977c02b24a4a6b6b314f8fd782cefcdde19b4f25391e9946765f3a",
@@ -11970,7 +12221,8 @@
             "src/portlight/engine/economy.py",
             "src/portlight/engine/hunting.py"
           ],
-          "path": "tests/test_hunting.py"
+          "path": "tests/test_hunting.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -12001,6 +12253,7 @@
             "src/portlight/engine/save.py"
           ],
           "path": "tests/test_infrastructure.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12010,7 +12263,8 @@
             "src/portlight/engine/injuries.py",
             "src/portlight/engine/models.py"
           ],
-          "path": "tests/test_injuries.py"
+          "path": "tests/test_injuries.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -12041,6 +12295,7 @@
             "src/portlight/receipts/models.py"
           ],
           "path": "tests/test_insurance.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12065,7 +12320,8 @@
             "src/portlight/engine/loot.py",
             "src/portlight/engine/models.py"
           ],
-          "path": "tests/test_loot.py"
+          "path": "tests/test_loot.py",
+          "pytestStyle": true
         },
         {
           "hash": "6f0bcd55b14993d5ba14986eb635996ad26e54d734f0326b1f1f44bfd392774b",
@@ -12073,7 +12329,8 @@
             "src/portlight/content/melee_weapons.py",
             "src/portlight/engine/combat.py"
           ],
-          "path": "tests/test_melee_weapons.py"
+          "path": "tests/test_melee_weapons.py",
+          "pytestStyle": true
         },
         {
           "hash": "190736523a9c54f5f6311899c671f17c63e27dd3a6933d2921011c3ce3b2bba8",
@@ -12091,7 +12348,8 @@
             "src/portlight/engine/merchant.py",
             "src/portlight/engine/models.py"
           ],
-          "path": "tests/test_merchants.py"
+          "path": "tests/test_merchants.py",
+          "pytestStyle": true
         },
         {
           "hash": "bf46bff910d466b28b4bf04ff1289709cef38ae69a1773a07db2ee8aa156327e",
@@ -12100,6 +12358,7 @@
             "src/portlight/engine/naval.py"
           ],
           "path": "tests/test_naval_combat.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12108,6 +12367,7 @@
             "src/portlight/engine/combat.py"
           ],
           "path": "tests/test_personal_combat.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12120,7 +12380,8 @@
             "src/portlight/engine/models.py",
             "src/portlight/engine/underworld.py"
           ],
-          "path": "tests/test_pirate_ecosystem.py"
+          "path": "tests/test_pirate_ecosystem.py",
+          "pytestStyle": true
         },
         {
           "hash": "8821e662e6f6baaf27a486d5471964ffb4a9ea71a3e3765e8770d751a77bd7ae",
@@ -12136,7 +12397,8 @@
             "src/portlight/engine/captain_identity.py",
             "src/portlight/engine/port_arrival_engine.py"
           ],
-          "path": "tests/test_port_arrival_engine.py"
+          "path": "tests/test_port_arrival_engine.py",
+          "pytestStyle": true
         },
         {
           "hash": "d234de4daee5c3a25524bd6192c687f8b19cd7d7ae8d0dd9412352eee1c01cbf",
@@ -12144,7 +12406,8 @@
             "src/portlight/content/port_institutions.py",
             "src/portlight/content/ports.py"
           ],
-          "path": "tests/test_port_institutions.py"
+          "path": "tests/test_port_institutions.py",
+          "pytestStyle": true
         },
         {
           "hash": "db2542f27461105642e404ba5c46aafe29e3aa0e45e0211eee1f0b07347174d0",
@@ -12152,7 +12415,8 @@
             "src/portlight/content/port_politics.py",
             "src/portlight/content/ports.py"
           ],
-          "path": "tests/test_port_politics.py"
+          "path": "tests/test_port_politics.py",
+          "pytestStyle": true
         },
         {
           "hash": "7dc6b4204fe9535f2e05424c6458285aba08eac1766941c9df6ab3cd205afe1e",
@@ -12175,6 +12439,7 @@
             "src/portlight/printandplay/generator.py"
           ],
           "path": "tests/test_printandplay.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12182,7 +12447,8 @@
           "importsFiles": [
             "src/portlight/content/ranged_weapons.py"
           ],
-          "path": "tests/test_ranged_weapons.py"
+          "path": "tests/test_ranged_weapons.py",
+          "pytestStyle": true
         },
         {
           "hash": "64f7609773b2ffcf1d51c567542be0b8697eb6d1f73d18fc907995e917e0f33e",
@@ -12190,7 +12456,8 @@
             "src/portlight/receipts/core.py",
             "src/portlight/receipts/models.py"
           ],
-          "path": "tests/test_receipts.py"
+          "path": "tests/test_receipts.py",
+          "pytestStyle": true
         },
         {
           "hash": "5d76a9c4a3345f431d59964aa01e87967fc9774384abd663f42a4f63f54117c5",
@@ -12202,7 +12469,8 @@
             "src/portlight/engine/reputation.py",
             "src/portlight/engine/save.py"
           ],
-          "path": "tests/test_reputation.py"
+          "path": "tests/test_reputation.py",
+          "pytestStyle": true
         },
         {
           "hash": "0a61af51d0dc4ccebb67ac69f9d7b75afe42200902c611b64cfa7d7fc761ee07",
@@ -12233,6 +12501,7 @@
             "src/portlight/receipts/models.py"
           ],
           "path": "tests/test_save.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12242,7 +12511,8 @@
             "src/portlight/content/routes.py",
             "src/portlight/content/sea_culture.py"
           ],
-          "path": "tests/test_sea_culture.py"
+          "path": "tests/test_sea_culture.py",
+          "pytestStyle": true
         },
         {
           "hash": "d6ef8fa5af9b20879aa09317b0a3e78f95b1821319f7931baba35eedee486878",
@@ -12253,7 +12523,8 @@
             "src/portlight/engine/sea_culture_engine.py",
             "src/portlight/engine/voyage.py"
           ],
-          "path": "tests/test_sea_culture_engine.py"
+          "path": "tests/test_sea_culture_engine.py",
+          "pytestStyle": true
         },
         {
           "hash": "83689534ae4bb083da1baa4f7e26cc3b5fff93da4d991b5cdb964508cd6543b9",
@@ -12263,7 +12534,8 @@
             "src/portlight/engine/models.py",
             "src/portlight/engine/narrative.py"
           ],
-          "path": "tests/test_seasons.py"
+          "path": "tests/test_seasons.py",
+          "pytestStyle": true
         },
         {
           "hash": "0118eb060432c716ba3c27fd5c28b736d50e96d0291115d31c54b98d49574231",
@@ -12277,7 +12549,8 @@
             "src/portlight/engine/models.py",
             "src/portlight/receipts/models.py"
           ],
-          "path": "tests/test_session.py"
+          "path": "tests/test_session.py",
+          "pytestStyle": true
         },
         {
           "hash": "50ea68dc0b853afba0e7fb5471bad24c1764bf72c58e3034ff5bd883a3decc61",
@@ -12293,7 +12566,8 @@
             "src/portlight/engine/fleet.py",
             "src/portlight/engine/models.py"
           ],
-          "path": "tests/test_ship_capture.py"
+          "path": "tests/test_ship_capture.py",
+          "pytestStyle": true
         },
         {
           "hash": "ba941da859253d907fb93bb48a1108a25612267fa17531f0272c8b1f3418ca0c",
@@ -12309,7 +12583,8 @@
             "src/portlight/engine/models.py",
             "src/portlight/engine/ship_stats.py"
           ],
-          "path": "tests/test_ship_stats.py"
+          "path": "tests/test_ship_stats.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -12337,6 +12612,7 @@
             "src/portlight/engine/underworld.py"
           ],
           "path": "tests/test_sparing_flow.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12353,6 +12629,7 @@
             "tests/test_tui_harbor.py"
           ],
           "path": "tests/test_tui_contracts.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12393,6 +12670,7 @@
             "src/portlight/engine/voyage.py"
           ],
           "path": "tests/test_tui_encounter.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12413,6 +12691,7 @@
             "src/portlight/app/tui/screens/dock.py"
           ],
           "path": "tests/test_tui_harbor.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12440,6 +12719,7 @@
             "src/portlight/app/tui/app.py"
           ],
           "path": "tests/test_tui_integration.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12456,6 +12736,7 @@
             "tests/test_tui_harbor.py"
           ],
           "path": "tests/test_tui_save_picker.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12506,6 +12787,7 @@
             "src/portlight/app/tui/theme.py"
           ],
           "path": "tests/test_tui_smoke.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12529,6 +12811,7 @@
             "src/portlight/app/tui/app.py"
           ],
           "path": "tests/test_tui_voyage.py",
+          "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
@@ -12547,7 +12830,8 @@
             "src/portlight/engine/models.py",
             "src/portlight/engine/save.py"
           ],
-          "path": "tests/test_upgrades.py"
+          "path": "tests/test_upgrades.py",
+          "pytestStyle": true
         },
         {
           "exports": [
@@ -12560,7 +12844,8 @@
           "importsFiles": [
             "src/portlight/__init__.py"
           ],
-          "path": "tests/test_version.py"
+          "path": "tests/test_version.py",
+          "pytestStyle": true
         },
         {
           "hash": "7da92990c4149e70644a040fc7bc4bf4d078b6792159ea7866971aee8ba96d71",
@@ -12584,7 +12869,8 @@
             "src/portlight/engine/infrastructure.py",
             "src/portlight/engine/models.py"
           ],
-          "path": "tests/test_views.py"
+          "path": "tests/test_views.py",
+          "pytestStyle": true
         },
         {
           "hash": "2f14985b79bea69a7e821eab5406c0559e28931659882c4b56e0e04e7c87b4b6",
@@ -12602,7 +12888,8 @@
             "src/portlight/engine/models.py",
             "src/portlight/engine/voyage.py"
           ],
-          "path": "tests/test_voyage.py"
+          "path": "tests/test_voyage.py",
+          "pytestStyle": true
         },
         {
           "hash": "abb32954fa5b0f1774cb271db343f83ecf13b20ddfa9707622fd4c1e2bae0f9b",
@@ -12610,7 +12897,8 @@
             "src/portlight/engine/models.py",
             "src/portlight/engine/voyage.py"
           ],
-          "path": "tests/test_voyage_culture.py"
+          "path": "tests/test_voyage_culture.py",
+          "pytestStyle": true
         },
         {
           "hash": "492fb07a4ac8f6e166ba20a0502c26391afa44fa763b7da9a2920c5395876207",
@@ -12624,7 +12912,8 @@
             "src/portlight/engine/save.py",
             "src/portlight/engine/weapon_provenance.py"
           ],
-          "path": "tests/test_weapon_provenance.py"
+          "path": "tests/test_weapon_provenance.py",
+          "pytestStyle": true
         },
         {
           "hash": "7d41e98362bb4afe0cb1ee36ea650d5e1099ad55b8546430237dd3667dfd1471",
@@ -12640,7 +12929,8 @@
             "src/portlight/engine/save.py",
             "src/portlight/engine/weapon_quality.py"
           ],
-          "path": "tests/test_weapon_quality.py"
+          "path": "tests/test_weapon_quality.py",
+          "pytestStyle": true
         },
         {
           "hash": "e38c9b901c7169b04373720c296bf343b7b8b94b15f97c66cf76d0f45f179b22",
@@ -12652,7 +12942,8 @@
             "src/portlight/content/world.py",
             "src/portlight/engine/models.py"
           ],
-          "path": "tests/test_world.py"
+          "path": "tests/test_world.py",
+          "pytestStyle": true
         }
       ],
       "globs": [
@@ -13927,9 +14218,9 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "9a49727da1896c1e1dcd9569e0f6b47328bfdcd7",
+    "commit": "f83b7498b5dbec0e7461d0b980b585244fffb659",
     "tracked": 264
   },
   "landings": [
@@ -14125,7 +14416,120 @@
       "writers": []
     }
   ],
+  "manifests": [
+    {
+      "name": "@mcptoolshop/portlight",
+      "path": "package.json",
+      "role": "root",
+      "roleFrom": "the root manifest",
+      "version": "2.1.0"
+    },
+    {
+      "name": "site",
+      "path": "site/package.json",
+      "private": true,
+      "role": "installed",
+      "roleFrom": "door Deploy Pages, job build, step Install site dependencies: npm ci in site",
+      "version": "0.0.1"
+    }
+  ],
   "overlaps": [],
+  "packageDependencies": [
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@mcptoolshop/npm-launcher",
+      "purl": "pkg:npm/%40mcptoolshop/npm-launcher",
+      "range": "^1.0.0",
+      "unknown": "no lockfile",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@astrojs/sitemap",
+      "purl": "pkg:npm/%40astrojs/sitemap",
+      "range": "^3.3.0",
+      "version": "3.7.6",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@astrojs/starlight",
+      "purl": "pkg:npm/%40astrojs/starlight",
+      "range": "^0.42.1",
+      "version": "0.42.1",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@mcptoolshop/site-theme",
+      "purl": "pkg:npm/%40mcptoolshop/site-theme",
+      "range": "^2.2.0",
+      "version": "2.2.0",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@tailwindcss/vite",
+      "purl": "pkg:npm/%40tailwindcss/vite",
+      "range": "^4.2.0",
+      "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "astro",
+      "purl": "pkg:npm/astro",
+      "range": "^7.3.3",
+      "version": "7.4.13",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "tailwindcss",
+      "purl": "pkg:npm/tailwindcss",
+      "range": "^4.2.0",
+      "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "vite",
+      "purl": "pkg:npm/vite",
+      "range": "^8.0.1",
+      "version": "8.4.0",
+      "versionFrom": "site/package-lock.json"
+    }
+  ],
+  "packageFacts": 1,
+  "packagesPublished": [
+    {
+      "doors": [
+        "Release"
+      ],
+      "how": "named by the publish",
+      "manifest": "package.json",
+      "name": "@mcptoolshop/portlight",
+      "purl": "pkg:npm/%40mcptoolshop/portlight",
+      "repository": "https://github.com/mcp-tool-shop-org/portlight",
+      "version": "2.1.0"
+    }
+  ],
   "submodules": [],
   "symlinks": [],
   "testFiles": 78,
