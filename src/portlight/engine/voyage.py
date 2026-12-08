@@ -40,7 +40,7 @@ def _get_captain_mods(captain: "Captain") -> "CaptainTemplate | None":
         from portlight.engine.captain_identity import CAPTAIN_TEMPLATES, CaptainType
         ct = CaptainType(captain.captain_type)
         return CAPTAIN_TEMPLATES[ct]
-    except (ValueError, KeyError):
+    except (ValueError, KeyError, TypeError):
         return None
 
 
