@@ -9,7 +9,7 @@ export const config: SiteConfig = {
   footerText: 'MIT Licensed — built by <a href="https://mcp-tool-shop.github.io/" style="color:var(--color-muted);text-decoration:underline">MCP Tool Shop</a>',
 
   hero: {
-    badge: 'v2.1.0',
+    badge: 'v2.1.1',
     headline: 'Portlight',
     headlineAccent: 'Trade. Sail. Build a career.',
     description: 'A terminal merchant game where prices move when you sell, contracts want proof, and four victory paths score the career you actually built. Play the TUI or the CLI. Same save.',

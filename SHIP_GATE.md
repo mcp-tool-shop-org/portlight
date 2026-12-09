@@ -46,7 +46,7 @@
 ## D. Shipping Hygiene
 
 - [x] `[all]` `verify` script exists (test + build + smoke in one command) (2026-09-02) — verify.sh
-- [x] `[all]` Version in manifest matches git tag (2026-09-02) — v2.1.0 in pyproject.toml and package.json, tag at release
+- [x] `[all]` Version in manifest matches git tag (2026-12-08) — v2.1.1 in pyproject.toml and package.json, tag at release
 - [x] `[all]` CI configured (2026-09-02) — `.github/workflows/ci.yml` (Python 3.11/3.12, TUI extra required)
 - [x] `[all]` Trusted Publishing (2026-09-02) — workflow **release.yml**, GitHub environment **release** (PyPI OIDC + npm provenance). Do not recreate publishers.
 - [x] `[npm]` package.json + bin launcher (2026-09-02) — `@mcptoolshop/portlight` fetches the GitHub Release binary
