@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "portlight"
-version = "2.1.0"
+version = "2.1.1"
 description = "Trade-first maritime strategy game for the terminal — TUI and CLI, twenty ports, four victory paths"
 readme = "README.md"
 license = "MIT"
