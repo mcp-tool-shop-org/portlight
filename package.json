@@ -1,6 +1,6 @@
 {
   "name": "@mcptoolshop/portlight",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Trade-first maritime strategy game — npx launcher for the GitHub Release binary",
   "type": "commonjs",
   "license": "MIT",

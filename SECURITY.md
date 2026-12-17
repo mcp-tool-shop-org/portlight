@@ -10,7 +10,10 @@
 
 ## Reporting a Vulnerability
 
-Email: **64996768+mcp-tool-shop@users.noreply.github.com**
+Please **do not** open a public GitHub issue for security vulnerabilities.
+
+- **Preferred (GitHub Private Vulnerability Reporting):** [Report a vulnerability privately](https://github.com/mcp-tool-shop-org/portlight/security/advisories/new)
+- **Email:** **64996768+mcp-tool-shop@users.noreply.github.com**
 
 Include:
 - Description of the vulnerability

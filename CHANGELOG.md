@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.1] - 2026-12-08
+
+### Security
+
+- OpenSSF Scorecard workflow and Wave 9 supply-chain hardening: Dependabot config, SHA-pinned GitHub Actions, `uv.lock` frozen builds, SLSA build provenance attestation, and keyless Cosign `.sigstore.json` release signing
+- Unified immutable release pipeline (`release.yml`) staging signed binaries, wheels, and checksums onto a draft release before PyPI/npm OIDC publishing and sealing
+- Added Atheris-compatible save/engine fuzz harness (`fuzz/fuzz_portlight.py`) and regression corpus tests (`tests/test_fuzz_corpus.py`), plus hardened save deserialization
+- Added `CONTRIBUTING.md`, GitHub Private Vulnerability Reporting in `SECURITY.md`, and OpenSSF Best Practices passing badge in `README.md`
+- Resolved `site/` npm audit vulnerabilities including `devalue` 5.9.3+ update
+
+### Fixed
+
+- Stress invariant checks cargo capacity by hold weight to match `buy()`
+- CI triggers on all pull requests and `.github/workflows/**` changes, uploads Codecov coverage/test results via OIDC, and checks the `@dogfood-lab/atlas@1.28.0` repository map
+
 ## [2.1.0] - 2026-09-02
 
 Dogfood swarm `swarm-1788294007-e89b` — health A–D, feature pass, Phase 9 green.

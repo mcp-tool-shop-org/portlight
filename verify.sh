@@ -6,15 +6,20 @@ echo "=== Portlight Verify ==="
 
 echo ""
 echo "--- Tests ---"
-python -m pytest tests/ -q
+python -m pytest -W error tests/ -q
 
 echo ""
 echo "--- Lint ---"
-python -m ruff check src/ tests/
+python -m ruff check src/ tests/ fuzz/
 
 echo ""
 echo "--- Build ---"
-python -m build --wheel --sdist
+if command -v uv >/dev/null 2>&1; then
+  rm -rf dist
+  uv build
+else
+  python -m build --wheel --sdist
+fi
 
 echo ""
 echo "--- Smoke test (installed wheel) ---"
@@ -25,9 +30,9 @@ if (( ${#wheels[@]} != 1 )); then
   ls -la dist/ >&2 || true
   exit 1
 fi
-# Import the built artifact, not an editable install / PYTHONPATH checkout.
+# Extract the built wheel archive directly rather than running unpinned pip install.
 SMOKE_DIR="$(mktemp -d)"
-python -m pip install --no-deps --force-reinstall --target "$SMOKE_DIR" "${wheels[0]}"
+python -m zipfile -e "${wheels[0]}" "$SMOKE_DIR"
 PYTHONPATH="$SMOKE_DIR${PYTHONPATH:+:$PYTHONPATH}" python -c "from portlight.app.cli import app; print('CLI entrypoint: OK')"
 PYTHONPATH="$SMOKE_DIR${PYTHONPATH:+:$PYTHONPATH}" python -c "from portlight.stress.invariants import check_all_invariants; print('Stress module: OK')"
 PYTHONPATH="$SMOKE_DIR${PYTHONPATH:+:$PYTHONPATH}" python -c "from portlight.balance.runner import run_balance_simulation; print('Balance module: OK')"

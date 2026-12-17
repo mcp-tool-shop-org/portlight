@@ -6,8 +6,8 @@ process.env.MCPTOOLSHOP_LAUNCH_CONFIG = JSON.stringify({
   toolName: "portlight",
   owner: "mcp-tool-shop-org",
   repo: "portlight",
-  version: "2.1.0",
-  tag: "v2.1.0",
+  version: "2.1.1",
+  tag: "v2.1.1",
 });
 
 require("@mcptoolshop/npm-launcher/bin/mcptoolshop-launch.js");

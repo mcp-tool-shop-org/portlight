@@ -45,6 +45,8 @@ class TradeReceipt:
     content_hash: str = ""           # hash_receipt payload; stamped at creation
 
     def __post_init__(self) -> None:
+        if not isinstance(self.action, TradeAction):
+            self.action = TradeAction(self.action)
         if not self.timestamp:
             self.timestamp = datetime.now(timezone.utc).isoformat()
         if not self.content_hash:
