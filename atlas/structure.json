@@ -89,7 +89,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "b6dd676d75cccefd790631672f3d2805efbf7e501e7a1af73f777598cda0ddf7",
+          "hash": "75b1613a9ad9c67827a2970933103d6fdce37b56f2d05a6f7d6a30d1590ce618",
           "importNames": [
             {
               "form": "require",
@@ -320,7 +320,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "a624f10648680e3e2e194c67c6e093270cfec769d0179a02cbca5bc20c641ed7",
+          "hash": "3f5f90bc67d2b7b47628a45ea8814eb19e22f49fde8f7fd9a15f9e217a68df7e",
           "path": "CHANGELOG.md"
         },
         {
@@ -352,7 +352,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "3983b3fe1d13b79892f73879ecb93dc8f9f9e96e4ed6a63212422262506b6ee1",
+          "hash": "1a37199e72df65a278f2d4ceed04561429eedbd01031a2e0700c60b596f79e35",
           "path": "README.md"
         },
         {
@@ -372,7 +372,7 @@
           "path": "SECURITY.md"
         },
         {
-          "hash": "4e53f639a59785177bf7e16c179bf9dfbd480035977c874619f572925ece6a8b",
+          "hash": "f8394bd7bee430ca2b31381e96b9ff270d3774d66b7050475a2714b33595f3f1",
           "path": "SHIP_GATE.md"
         },
         {
@@ -388,15 +388,15 @@
           "path": "llms.txt"
         },
         {
-          "hash": "7f5f449c21d4ed2b84ffa149d29bd099b53f05551778d56d3554936af1e64bf8",
+          "hash": "16333ceda12d998872aafddb8cdc01a3786b690d19503182f57eb55c187714c8",
           "path": "package.json"
         },
         {
-          "hash": "5c564f9fcf0ecd4e7764c000af799c2ab6b5bb6583fb1c55035b7a3dbdad284e",
+          "hash": "5b385883adee586dab1692335d7d0f486e8c87c5680537af80d930c6d5acbdda",
           "path": "pyproject.toml"
         },
         {
-          "hash": "f28d8bf7d0dceacf67e649b2c305010d33ee4d0e97996fbd61d15b49c807da7c",
+          "hash": "22f4d0b2d91aff470ede1a7f679e9fa50e155793aaef4812b32666f5110a22c9",
           "path": "uv.lock"
         },
         {
@@ -665,7 +665,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "37339e4b1ffbd6a7f7e02e9b868ddbf67f5f6833f6ea18f3dcfa3b0ba3b3c1d4",
+          "hash": "7917a11503e5ef7fbdbcc4a2d7d6a9b919a087949564fcabfbadf28372e5a25f",
           "importNames": [
             {
               "form": "import",
@@ -11721,7 +11721,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 75,
+      "testedBy": 76,
       "unresolvedNamed": [
         {
           "path": "src/portlight/app/tui/screens/encounter.py",
@@ -12577,6 +12577,34 @@
           "pytestStyle": true
         },
         {
+          "exports": [
+            "encounter_move",
+            "ids",
+            "in_encounter",
+            "lanes_from",
+            "make_game",
+            "persona_table",
+            "pick",
+            "play",
+            "policy_control",
+            "policy_explorer",
+            "policy_grinder",
+            "policy_hunter",
+            "policy_quitter",
+            "policy_trader",
+            "read_truth",
+            "stats",
+            "upkeep"
+          ],
+          "hash": "12f0721ee8d9280451c7bf9e33198dc44c6a70fff563a8331d13b5cd71bbca80",
+          "importsFiles": [
+            "tools/playtest_bridge.py"
+          ],
+          "path": "tests/test_playtest_bridge.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
           "hash": "8821e662e6f6baaf27a486d5471964ffb4a9ea71a3e3765e8770d751a77bd7ae",
           "importOrder": [
             "src/portlight/content/world.py",
@@ -13161,6 +13189,95 @@
       "externals": 0,
       "files": [
         {
+          "hash": "247681cefffa8448d973f21147c92b38b63f492a98a50aca3b3c490bc97499e1",
+          "path": "tools/playtest/.gitignore"
+        },
+        {
+          "hash": "789097f39ac2bd955f2285f277afe57eeef8c7110690a9dee43c6351fcd56e14",
+          "path": "tools/playtest/portlight.playtest.json"
+        },
+        {
+          "exports": [
+            "clean",
+            "main",
+            "plain"
+          ],
+          "failurePaths": [
+            {
+              "in": "plain",
+              "kind": "except",
+              "line": 86
+            },
+            {
+              "in": "_cli_call",
+              "kind": "except",
+              "line": 214
+            },
+            {
+              "in": "_goal_line",
+              "kind": "except",
+              "line": 281
+            },
+            {
+              "in": "act",
+              "kind": "except",
+              "line": 424
+            },
+            {
+              "in": "handle",
+              "kind": "except",
+              "line": 798
+            },
+            {
+              "in": "handle",
+              "kind": "except",
+              "line": 826
+            },
+            {
+              "in": "_send",
+              "kind": "except",
+              "line": 835
+            },
+            {
+              "in": "main",
+              "kind": "except",
+              "line": 875
+            },
+            {
+              "kind": "raise",
+              "line": 884
+            }
+          ],
+          "hash": "5f4f6dc39e1904694a1315d42b9c1828d9e4a6283fc94bfeb11d4df5ca92c0fb",
+          "importOrder": [
+            "src/portlight/app/__init__.py",
+            "src/portlight/app/cli.py",
+            "src/portlight/app/views.py",
+            "src/portlight/app/formatting.py",
+            "src/portlight/app/session.py",
+            "src/portlight/content/goods.py",
+            "src/portlight/engine/campaign.py",
+            "src/portlight/engine/economy.py",
+            "src/portlight/engine/voyage.py",
+            "src/portlight/engine/combat.py",
+            "src/portlight/engine/encounter.py"
+          ],
+          "importsFiles": [
+            "src/portlight/app/__init__.py",
+            "src/portlight/app/cli.py",
+            "src/portlight/app/formatting.py",
+            "src/portlight/app/session.py",
+            "src/portlight/app/views.py",
+            "src/portlight/content/goods.py",
+            "src/portlight/engine/campaign.py",
+            "src/portlight/engine/combat.py",
+            "src/portlight/engine/economy.py",
+            "src/portlight/engine/encounter.py",
+            "src/portlight/engine/voyage.py"
+          ],
+          "path": "tools/playtest_bridge.py"
+        },
+        {
           "exports": [
             "build_configs",
             "main"
@@ -13202,7 +13319,10 @@
       "name": "tools",
       "origin": "authored",
       "role": "code",
-      "testedBy": 0,
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 1,
       "unresolvedSites": 0
     },
     {
@@ -13439,7 +13559,16 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 78
+          "files": 79
+        },
+        {
+          "boundary": "tools",
+          "depth": 1,
+          "enters": {
+            "file": "tools/playtest_bridge.py",
+            "from": "tests/test_playtest_bridge.py"
+          },
+          "files": 1
         }
       ],
       "readers": [
@@ -13492,7 +13621,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 78,
+          "files": 79,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -13903,7 +14032,16 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 78
+          "files": 79
+        },
+        {
+          "boundary": "tools",
+          "depth": 1,
+          "enters": {
+            "file": "tools/playtest_bridge.py",
+            "from": "tests/test_playtest_bridge.py"
+          },
+          "files": 1
         }
       ],
       "readers": [
@@ -13984,7 +14122,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 78,
+          "files": 79,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -14313,7 +14451,16 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 78
+          "files": 79
+        },
+        {
+          "boundary": "tools",
+          "depth": 1,
+          "enters": {
+            "file": "tools/playtest_bridge.py",
+            "from": "tests/test_playtest_bridge.py"
+          },
+          "files": 1
         }
       ],
       "readers": [
@@ -14404,7 +14551,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 78,
+          "files": 79,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -14627,6 +14774,12 @@
       "to": "src"
     },
     {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
+      "to": "tools"
+    },
+    {
       "from": "tools",
       "kind": "file",
       "to": "src"
@@ -14634,8 +14787,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "bd680f4e8461268fb1a5af2297da453bc9638ea1",
-    "tracked": 271
+    "commit": "821ac969fff32faa3457ff7f5be6f2ea6930c0a2",
+    "tracked": 275
   },
   "landings": [
     {
@@ -14841,6 +14994,18 @@
     {
       "readers": [
         {
+          "by": "tests/test_playtest_bridge.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "tools/playtest_bridge.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "tests/test_campaign.py",
           "call": "get",
           "confidence": "ast",
@@ -14857,7 +15022,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.1.0"
+      "version": "2.1.1"
     },
     {
       "name": "site",
@@ -14962,12 +15127,12 @@
       "name": "@mcptoolshop/portlight",
       "purl": "pkg:npm/%40mcptoolshop/portlight",
       "repository": "https://github.com/mcp-tool-shop-org/portlight",
-      "version": "2.1.0"
+      "version": "2.1.1"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 79,
+  "testFiles": 80,
   "testsNotRun": [
     "test/version.test.js"
   ],

@@ -482,7 +482,8 @@ def play(make_game, name: str, seed: int = SEED) -> list[dict]:
 def stats(rows: list[dict]) -> dict:
     n = len(rows)
     ok = [r for r in rows if r["result"] == "ok"]
-    share = lambda pred: sum(1 for r in ok if pred(r["action"])) / n
+    def share(pred):
+        return sum(1 for r in ok if pred(r["action"])) / n
     visited = {r["port"] for r in rows if r["port"]}
     quit_turn = next((r["turn"] for r in rows if r["action"] == "quit"), n)
     return {
@@ -510,7 +511,8 @@ def persona_table(make_game, request):
 class TestPersonaGate:
     def test_every_persona_leads_on_its_own_statistic(self, persona_table):
         t = persona_table
-        others = lambda me: [n for n in t if n != me]
+        def others(me):
+            return [n for n in t if n != me]
 
         # Share statistics: higher is more that style. Margin over control: 15 points.
         for persona, key in (("trader", "trade"), ("hunter", "hunt_enc"), ("grinder", "work")):

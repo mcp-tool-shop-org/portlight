@@ -34,6 +34,16 @@
     {
       "doors": 3,
       "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "tools",
+      "partLabel": "tools"
+    },
+    {
+      "doors": 3,
+      "importedBy": [],
       "importedByTests": [],
       "kind": "part",
       "name": "tests",
@@ -42,9 +52,9 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 7,
+      "added": 4,
       "assigned": 0,
-      "changed": 11,
+      "changed": 8,
       "moved": 0,
       "parts": 5,
       "removed": 0,
@@ -53,79 +63,29 @@
     "items": [
       {
         "kind": "import-added",
-        "sentence": "fuzz now imports src.",
-        "subjects": [
-          "fuzz",
-          "src"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "tests now imports fuzz.",
+        "sentence": "tests now imports tools.",
         "subjects": [
           "tests",
-          "fuzz"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI's push trigger now also names `fuzz/**` and `uv.lock`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also checks fuzz/.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "fuzz/"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Release Binaries no longer starts when a release is published.",
-        "subjects": [
-          ".github/workflows/release-binaries.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 6 more changes to doors.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "fuzz/ is now read by verify.sh.",
-        "subjects": [
-          "fuzz/",
-          "verify.sh"
+          "tools"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "package.json is now read by .github/workflows/release.yml.",
+        "sentence": "tools/playtest_bridge.py is now read by tests/test_playtest_bridge.py.",
         "subjects": [
-          "package.json",
-          ".github/workflows/release.yml"
-        ]
-      },
-      {
-        "kind": "part",
-        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
-        "subjects": [
-          "fuzz"
+          "tools/playtest_bridge.py",
+          "tests/test_playtest_bridge.py"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "7 files added and 11 changed content, across 5 parts.",
+        "sentence": "4 files added and 8 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "f83b7498b5dbec0e7461d0b980b585244fffb659",
-      "generatedAt": "2026-12-05T18:19:12.312Z"
+      "commit": "bd680f4e8461268fb1a5af2297da453bc9638ea1",
+      "generatedAt": "2026-12-08T10:47:50.398Z"
     },
     "unchanged": false
   },
@@ -196,9 +156,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "bd680f4e8461268fb1a5af2297da453bc9638ea1",
+  "commit": "821ac969fff32faa3457ff7f5be6f2ea6930c0a2",
   "defaultBranch": "main",
-  "derived": "13 parts, mostly Python (186 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 7 doors; CI, Release and Release Binaries each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run portlight.",
+  "derived": "13 parts, mostly Python (188 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 7 doors; CI, Release and Release Binaries each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run portlight.",
   "doors": [
     {
       "checks": [
@@ -229,7 +189,12 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 78
+          "files": 79
+        },
+        {
+          "boundary": "tools",
+          "depth": 1,
+          "files": 1
         }
       ],
       "runs": [
@@ -276,7 +241,12 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 78
+          "files": 79
+        },
+        {
+          "boundary": "tools",
+          "depth": 1,
+          "files": 1
         }
       ],
       "runs": [
@@ -286,7 +256,7 @@
         "tests/"
       ],
       "runsCount": 4,
-      "runsMore": 78,
+      "runsMore": 79,
       "sends": [
         "publishes to npm and PyPI",
         "creates a GitHub release",
@@ -327,7 +297,12 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 78
+          "files": 79
+        },
+        {
+          "boundary": "tools",
+          "depth": 1,
+          "files": 1
         }
       ],
       "runs": [
@@ -337,7 +312,7 @@
         "tests/"
       ],
       "runsCount": 4,
-      "runsMore": 78,
+      "runsMore": 79,
       "sends": [
         "creates a GitHub release",
         "uploads release-assets/* and files named at run time to the release"
@@ -472,6 +447,16 @@
       "from": "tests",
       "fromTests": true,
       "to": "src"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "to": "tools"
+    },
+    {
+      "from": "tools",
+      "fromTests": false,
+      "to": "src"
     }
   ],
   "engine": "1.28.0",
@@ -485,7 +470,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-08T10:47:50.398Z",
+  "generatedAt": "2026-12-17T00:47:11.594Z",
   "limits": [
     "2 imports could not be resolved: `src/portlight/app/tui/screens/encounter.py` imports `portlight.content.weapons`, which is no module on its import path and no declared dependency, twice.",
     "1 write uses a path built at run time and is not named here.",
@@ -558,11 +543,11 @@
   "startReason": "This path follows portlight (a command people run, from pyproject.toml) from its entry, since CI runs only tests and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 79,
+  "testFiles": 80,
   "testedBy": {
     "bin": 0,
-    "src": 75,
-    "tools": 0
+    "src": 76,
+    "tools": 1
   },
   "testedCodeParts": 3,
   "unnamedWrites": 1,
@@ -598,11 +583,6 @@
     {
       "part": "bin",
       "partLabel": "bin",
-      "testedBy": 0
-    },
-    {
-      "part": "tools",
-      "partLabel": "tools",
       "testedBy": 0
     }
   ],

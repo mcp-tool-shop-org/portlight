@@ -1,29 +1,22 @@
 # portlight: how it works
 
-Mapped at 2026-12-08 from commit bd680f4 by Atlas 1.28.0.
+Mapped at 2026-12-17 from commit 821ac96 by Atlas 1.28.0.
 
 ## What this is
 
-13 parts, mostly Python (186 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 7 doors; CI, Release and Release Binaries each reach 3 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run portlight.
+13 parts, mostly Python (188 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 7 doors; CI, Release and Release Binaries each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run portlight.
 
-## What changed since 2026-12-05 (f83b749)
+## What changed since 2026-12-08 (bd680f4)
 
-- fuzz now imports src.
-- tests now imports fuzz.
-- CI's push trigger now also names `fuzz/**` and `uv.lock`.
-- CI now also checks fuzz/.
-- Release Binaries no longer starts when a release is published.
-- And 6 more changes to doors.
-- fuzz/ is now read by verify.sh.
-- package.json is now read by .github/workflows/release.yml.
-- fuzz is a new part, drawn from `fuzz/**`.
-- 7 files added and 11 changed content, across 5 parts.
+- tests now imports tools.
+- tools/playtest_bridge.py is now read by tests/test_playtest_bridge.py.
+- 4 files added and 8 changed content, across 5 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request to main; on a push to main touching 11 paths; or by hand. Runs tests/; checks fuzz/ and src/.
-2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 78 more; checks fuzz/ and src/.
-3. **Release Binaries.** By hand. Runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 78 more; checks fuzz/ and src/.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 79 more; checks fuzz/ and src/.
+3. **Release Binaries.** By hand. Runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 79 more; checks fuzz/ and src/.
 4. **Deploy Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 18 * * 1`), Monday at 18:29 UTC; or by hand. Runs no file this map can see.
 6. **portlight** (a command people run, from package.json). Runs bin/portlight.js.
@@ -32,8 +25,9 @@ Mapped at 2026-12-08 from commit bd680f4 by Atlas 1.28.0.
 ## What happens through CI
 
 1. The workflow runs tests/ in tests; it checks fuzz/ in fuzz and src/ in src.
-2. It writes to artifacts/balance/balance-report.json and artifacts/balance/balance-report.md.
-3. It uploads coverage to Codecov.
+2. That reaches tools (1 file).
+3. It writes to artifacts/balance/balance-report.json and artifacts/balance/balance-report.md.
+4. It uploads coverage to Codecov.
 
 ## Who reads the results
 
@@ -41,9 +35,9 @@ Mapped at 2026-12-08 from commit bd680f4 by Atlas 1.28.0.
 
 ## The other doors
 
-**Release** runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 78 more, checks fuzz/ and src/, writes to artifacts/balance/balance-report.json and artifacts/balance/balance-report.md, publishes to npm and PyPI, creates a GitHub release, and uploads release-assets/* and files named at run time to the release.
+**Release** runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 79 more, checks fuzz/ and src/, reaches tools, writes to artifacts/balance/balance-report.json and artifacts/balance/balance-report.md, publishes to npm and PyPI, creates a GitHub release, and uploads release-assets/* and files named at run time to the release.
 
-**Release Binaries** runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 78 more, checks fuzz/ and src/, writes to artifacts/balance/balance-report.json and artifacts/balance/balance-report.md, creates a GitHub release, and uploads release-assets/* and files named at run time to the release.
+**Release Binaries** runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 79 more, checks fuzz/ and src/, reaches tools, writes to artifacts/balance/balance-report.json and artifacts/balance/balance-report.md, creates a GitHub release, and uploads release-assets/* and files named at run time to the release.
 
 **Deploy Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -57,6 +51,7 @@ Mapped at 2026-12-08 from commit bd680f4 by Atlas 1.28.0.
 
 - **src** is imported by 2 parts (fuzz, tools), and by 1 more only from tests; it sits on the path of 4 doors.
 - **fuzz** is imported only from tests, by 1 part (tests), and sits on the path of 3 doors.
+- **tools** is imported only from tests, by 1 part (tests), and sits on the path of 3 doors.
 - **tests** is imported by no other part and sits on the path of 3 doors.
 
 ## What tends to change together
@@ -73,7 +68,6 @@ Window: 180 days; a pair counts from 3 shared commits, since 0 source files reac
 ## What no test touches
 
 - **bin** is imported by no test.
-- **tools** is imported by no test.
 
 test/version.test.js runs in no workflow.
 
