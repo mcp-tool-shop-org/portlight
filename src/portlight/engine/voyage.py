@@ -842,7 +842,8 @@ def advance_day(world: "WorldState", rng: random.Random | None = None) -> list[V
     if _season_profile:
         base_speed *= _season_profile.speed_mult
 
-    day_progress = int(base_speed * event.speed_modifier)
+    raw_progress = base_speed * event.speed_modifier
+    day_progress = max(1, int(raw_progress)) if raw_progress > 0 else 0
     voyage.progress += day_progress
     voyage.days_elapsed += 1
     world.day += 1
