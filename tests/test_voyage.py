@@ -248,6 +248,93 @@ class TestEncounterBypass:
         assert len(events) > 0, "advance_day should produce events after duel cleared"
         assert world.voyage.progress > 0
 
+
+class TestSlowVoyageProgressFloor:
+    """Slow, undercrewed, low-morale ships in harsh weather must never stall at 0."""
+
+    def test_sub_unit_daily_progress_floors_to_one(self, monkeypatch):
+        from portlight.engine import voyage as voyage_mod
+        from portlight.engine.voyage import EventType, VoyageEvent
+
+        world = new_game()
+        depart(world, "al_manar")
+        # Create worst-case slow voyage: very slow ship, undercrewed, zero morale
+        world.captain.ship.speed = 2.0
+        world.captain.ship.crew = 1
+        world.captain.ship.roster.sailors = 1
+        world.captain.ship.morale = 0
+        # Force a storm event (speed_modifier = 0.5) so raw progress < 1.0
+        monkeypatch.setattr(
+            voyage_mod, "_pick_event", lambda *a, **kw: EventType.STORM,
+        )
+        monkeypatch.setattr(
+            voyage_mod,
+            "_resolve_event",
+            lambda *a, **kw: VoyageEvent(
+                EventType.STORM, "Storm", hull_delta=-1, speed_modifier=0.5,
+            ),
+        )
+
+        progress_before = world.voyage.progress
+        advance_day(world, random.Random(7))
+        assert world.voyage.progress == progress_before + 1
+
+    def test_slow_undercrewed_voyage_reaches_destination(self, monkeypatch):
+        from portlight.engine import voyage as voyage_mod
+        from portlight.engine.voyage import EventType, VoyageEvent
+
+        world = new_game()
+        depart(world, "silva_bay")  # distance = 16
+        world.captain.provisions = 40
+        world.captain.silver = 500
+        world.captain.ship.speed = 1.5
+        world.captain.ship.crew = 1
+        world.captain.ship.roster.sailors = 1
+        world.captain.ship.morale = 5
+
+        monkeypatch.setattr(
+            voyage_mod, "_pick_event", lambda *a, **kw: EventType.CALM_SEAS,
+        )
+        monkeypatch.setattr(
+            voyage_mod,
+            "_resolve_event",
+            lambda *a, **kw: VoyageEvent(
+                EventType.CALM_SEAS, "Calm seas", speed_modifier=0.6,
+            ),
+        )
+
+        for _ in range(20):
+            advance_day(world, random.Random(3))
+            if world.voyage.status == VoyageStatus.ARRIVED:
+                break
+
+        assert world.voyage.status == VoyageStatus.ARRIVED
+        assert world.voyage.progress >= world.voyage.distance
+
+    def test_slow_undercrewed_voyage_unmodified_real_events(self):
+        """Real unmodified advance_day with slow/undercrewed/low-morale ship never stalls at 0."""
+        world = new_game()
+        depart(world, "silva_bay")  # distance = 16
+        world.captain.provisions = 40
+        world.captain.silver = 500
+        world.captain.ship.speed = 1.5
+        world.captain.ship.crew = 1
+        world.captain.ship.roster.sailors = 1
+        world.captain.ship.morale = 0
+
+        rng = random.Random(101)
+        for _ in range(25):
+            if world.pirates.pending_duel is not None:
+                world.pirates.pending_duel = None
+            before = world.voyage.progress
+            events = advance_day(world, rng)
+            if events:
+                assert world.voyage.progress >= before + 1
+            if world.voyage.status == VoyageStatus.ARRIVED:
+                break
+
+        assert world.voyage.status == VoyageStatus.ARRIVED
+
     def test_pending_duel_not_overwritten(self):
         """A second advance must not overwrite the pending duel captain."""
         world = new_game()

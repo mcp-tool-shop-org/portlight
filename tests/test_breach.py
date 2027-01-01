@@ -9,6 +9,7 @@ from portlight.engine.contracts import (
     _record_breach,
     get_breach_count_for_family,
     ContractBoard,
+    ContractFamily,
     ContractStatus,
     ActiveContract,
 )
@@ -126,3 +127,140 @@ class TestBreachFamilyCounting:
         assert get_breach_count_for_family(world.captain, "procurement") == 2
         assert get_breach_count_for_family(world.captain, "luxury_discreet") == 1
         assert get_breach_count_for_family(world.captain, "smuggling") == 0
+
+
+class TestSessionContractBreachAndReputationWiring:
+    """Session-level wiring: breaches, wanted escalation, and reputation deltas."""
+
+    def _make_contract(
+        self,
+        offer_id: str,
+        *,
+        destination_port_id: str = "al_manar",
+        good_id: str = "grain",
+        required_quantity: int = 10,
+        reward_silver: int = 160,
+        bonus_reward: int = 20,
+        deadline_day: int = 20,
+    ) -> ActiveContract:
+        return ActiveContract(
+            offer_id=offer_id,
+            template_id="proc_grain_feed",
+            family=ContractFamily.PROCUREMENT,
+            title=f"Contract {offer_id}",
+            accepted_day=1,
+            deadline_day=deadline_day,
+            destination_port_id=destination_port_id,
+            good_id=good_id,
+            required_quantity=required_quantity,
+            reward_silver=reward_silver,
+            bonus_reward=bonus_reward,
+        )
+
+    def test_session_abandon_records_breach_escalates_wanted_and_applies_reputation(self, tmp_path):
+        from portlight.app.session import GameSession
+
+        s = GameSession(base_path=tmp_path)
+        s.new("BreachTester", captain_type="merchant")
+        dest_region = s.world.ports["al_manar"].region
+        s.captain.standing.commercial_trust = 20
+        s.captain.standing.regional_standing[dest_region] = 15
+        s.captain.standing.customs_heat[dest_region] = 2
+
+        for i in range(5):
+            s.board.active.append(self._make_contract(f"ab_{i}"))
+            err = s.abandon_contract_cmd(f"ab_{i}")
+            assert err is None
+
+        assert len(s.captain.breach_records) == 5
+        assert s.captain.wanted_level == 3
+        # 5 abandonments: each trust -2, standing -1, heat +1
+        assert s.captain.standing.commercial_trust == 10
+        assert s.captain.standing.regional_standing[dest_region] == 10
+        assert s.captain.standing.customs_heat[dest_region] == 7
+        assert any(
+            inc.incident_type == "contract_abandoned"
+            for inc in s.captain.standing.recent_incidents
+        )
+
+        # Persists cleanly across save/load
+        s2 = GameSession(base_path=tmp_path)
+        assert s2.load()
+        assert len(s2.captain.breach_records) == 5
+        assert s2.captain.wanted_level == 3
+        assert s2.captain.standing.commercial_trust == 10
+
+    def test_session_advance_expiry_records_breach_and_applies_reputation(self, tmp_path):
+        from portlight.app.session import GameSession
+
+        s = GameSession(base_path=tmp_path)
+        s.new("ExpiryTester", captain_type="merchant")
+        dest_region = s.world.ports["al_manar"].region
+        s.captain.standing.commercial_trust = 15
+        s.captain.standing.regional_standing[dest_region] = 10
+        s.captain.standing.customs_heat[dest_region] = 0
+
+        # Two overdue contracts trigger watched wanted_level == 1
+        s.world.day = 25
+        s.captain.day = 25
+        s.board.active.append(self._make_contract("exp_1", deadline_day=10))
+        s.board.active.append(self._make_contract("exp_2", deadline_day=12))
+
+        s.advance()
+
+        assert len(s.board.active) == 0
+        assert len(s.captain.breach_records) == 2
+        assert s.captain.wanted_level == 1
+        # Two full defaults: each trust -3, standing -2, heat +2
+        assert s.captain.standing.commercial_trust == 9
+        assert s.captain.standing.regional_standing[dest_region] == 6
+        assert s.captain.standing.customs_heat[dest_region] == 4
+        assert any(
+            inc.incident_type == "contract_expired"
+            for inc in s.captain.standing.recent_incidents
+        )
+
+    def test_session_sell_completion_applies_contract_reputation_deltas(self, tmp_path):
+        from portlight.app.session import GameSession
+        from portlight.content.goods import GOODS
+        from portlight.engine.economy import execute_buy, recalculate_prices
+
+        s = GameSession(base_path=tmp_path)
+        s.new("CompleteTester", captain_type="merchant")
+
+        porto = s.world.ports["porto_novo"]
+        dest_region = porto.region
+        recalculate_prices(porto, GOODS)
+        execute_buy(s.captain, porto, "grain", 5, GOODS)
+
+        s.captain.standing.commercial_trust = 10
+        s.captain.standing.regional_standing[dest_region] = 10
+        s.captain.standing.customs_heat[dest_region] = 5
+
+        s.board.active.append(
+            self._make_contract(
+                "complete_1",
+                destination_port_id="porto_novo",
+                good_id="grain",
+                required_quantity=5,
+                reward_silver=120,
+                bonus_reward=25,
+                deadline_day=30,
+            )
+        )
+
+        silver_before = s.captain.silver
+
+        res = s.sell("grain", 5)
+        assert not isinstance(res, str), f"Sell failed: {res}"
+        assert len(s.board.active) == 0
+        # Silver includes early bonus reward
+        assert s.captain.silver >= silver_before + 145
+        # Early completion grants exact trust_delta=+2, standing_delta=+1, heat_delta=-1
+        assert s.captain.standing.commercial_trust == 12
+        assert s.captain.standing.regional_standing[dest_region] == 11
+        assert s.captain.standing.customs_heat[dest_region] == 4
+        assert any(
+            inc.incident_type == "contract_completed_bonus"
+            for inc in s.captain.standing.recent_incidents
+        )

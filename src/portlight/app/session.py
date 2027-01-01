@@ -20,6 +20,7 @@ from portlight.engine.economy import execute_buy, execute_sell, recalculate_pric
 from portlight.engine.models import VoyageStatus, WorldState
 from portlight.engine.reputation import (
     get_service_modifier,
+    record_contract_outcome,
     record_inspection_outcome,
     record_port_arrival,
     record_trade_outcome,
@@ -650,7 +651,7 @@ class GameSession:
             if credited:
                 outcomes = resolve_completed(self.board, self.world.day)
                 for outcome in outcomes:
-                    self.world.captain.silver += outcome.silver_delta
+                    self._apply_contract_outcome(outcome, port_id=port.id, region=port.region)
 
             self._recalc(port)
             self._evaluate_narrative()
@@ -712,9 +713,14 @@ class GameSession:
         tick_reputation(self.world.captain.standing)
 
         # Daily contract tick (expiry, stale offers)
-        contract_outcomes = tick_contracts(self.board, self.world.day)
+        dest_by_id = {c.offer_id: c.destination_port_id for c in self.board.active}
+        contract_outcomes = tick_contracts(
+            self.board, self.world.day, captain=self.world.captain,
+        )
         for outcome in contract_outcomes:
-            self.world.captain.silver += outcome.silver_delta
+            self._apply_contract_outcome(
+                outcome, port_id=dest_by_id.get(outcome.contract_id, ""),
+            )
             # Resolve contract guarantee insurance on failure/expiry
             if outcome.outcome_type in ("expired", "abandoned"):
                 # Loss value = the reward that was missed + reputation damage cost
@@ -1625,13 +1631,41 @@ class GameSession:
         self._save()
         return None
 
+    def _apply_contract_outcome(
+        self,
+        outcome,
+        port_id: str = "",
+        region: str = "",
+    ) -> None:
+        """Apply silver and reputation deltas from a ContractOutcome."""
+        self.world.captain.silver += outcome.silver_delta
+        if not region:
+            port = self.world.ports.get(port_id) if port_id else None
+            region = port.region if port else self._voyage_region()
+        record_contract_outcome(
+            self.world.captain.standing,
+            outcome.completion_day,
+            port_id,
+            region,
+            outcome.outcome_type,
+            outcome.summary,
+            trust_delta=outcome.trust_delta,
+            standing_delta=outcome.standing_delta,
+            heat_delta=outcome.heat_delta,
+        )
+
     def abandon_contract_cmd(self, offer_id: str) -> str | None:
         """Abandon an active contract. Returns error string or None on success."""
         if not self.world:
             return "No active game"
-        result = abandon_contract(self.board, offer_id, self.world.day)
+        active = next((c for c in self.board.active if c.offer_id == offer_id), None)
+        dest_port_id = active.destination_port_id if active else ""
+        result = abandon_contract(
+            self.board, offer_id, self.world.day, captain=self.world.captain,
+        )
         if isinstance(result, str):
             return result
+        self._apply_contract_outcome(result, port_id=dest_port_id)
         self._save()
         return None
 

@@ -7,6 +7,7 @@ Canonical mutation points:
   - record_trade_outcome: after a profitable sell (the primary reputation driver)
   - record_port_arrival: when docking at a port
   - record_inspection_outcome: after an inspection event at sea
+  - record_contract_outcome: after a contract completes, expires, or is abandoned
   - record_seizure: after cargo is confiscated
   - tick_reputation: daily time decay (heat cools, standing stabilizes)
 
@@ -263,6 +264,34 @@ def record_inspection_outcome(
 
     _add_incident(rep, day, port_id, region, "inspection", desc,
                   heat_delta, standing_delta, trust_delta)
+
+
+def record_contract_outcome(
+    rep: "ReputationState",
+    day: int,
+    port_id: str,
+    region: str,
+    outcome_type: str,
+    summary: str,
+    trust_delta: int = 0,
+    standing_delta: int = 0,
+    heat_delta: int = 0,
+) -> None:
+    """Apply trust, regional standing, and customs heat deltas from a contract outcome."""
+    rep.commercial_trust = _clamp(rep.commercial_trust + trust_delta, 0, MAX_TRUST)
+    if region:
+        rep.regional_standing[region] = _clamp(
+            rep.regional_standing.get(region, 0) + standing_delta, 0, MAX_STANDING)
+        rep.customs_heat[region] = _clamp(
+            rep.customs_heat.get(region, 0) + heat_delta, 0, MAX_HEAT)
+    if port_id and standing_delta != 0:
+        rep.port_standing[port_id] = _clamp(
+            rep.port_standing.get(port_id, 0) + standing_delta, 0, MAX_STANDING)
+    if trust_delta != 0 or standing_delta != 0 or heat_delta != 0:
+        _add_incident(
+            rep, day, port_id, region, f"contract_{outcome_type}", summary,
+            heat_delta=heat_delta, standing_delta=standing_delta, trust_delta=trust_delta,
+        )
 
 
 def tick_reputation(rep: "ReputationState") -> None:
