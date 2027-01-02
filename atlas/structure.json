@@ -423,7 +423,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "8d8e730c9eeeaa45783a5f797c546565ae8ab2ef77270f9e0f4d1f7668a3677b",
+          "hash": "88e5660e9b47864db491bad102094683a8faea712c5901b4cf516682e69389b3",
           "importNames": [
             {
               "form": "import",
@@ -479,12 +479,16 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "250fc88d7d64b477b6622538cdd602165a675f54de5e114913c49e5987ca3745",
+          "hash": "cb607b21847776467c5e44de4b0d38862bed2b4a83233685129871c99fdd8c09",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "945cb15b15b2aa4e4edb28de4bd4ecd19927d3559ac7de5aaae8d208e4db354f",
+          "hash": "03b57ca4096290833b0e9344ba8461ae715d1689aa86829418e5d85f457397d2",
           "path": "site/package.json"
+        },
+        {
+          "hash": "85589a95335e28bdc07f7de465b754910d809944b9b8e17123e33abe84f331a9",
+          "path": "site/src/components/CodeCardGrid.astro"
         },
         {
           "constantOnly": true,
@@ -560,7 +564,7 @@
           "path": "site/src/content/docs/handbook/tui.md"
         },
         {
-          "hash": "391533713539035d3c92282579d43de0f137067867fdb502d7eaea3c74601d2a",
+          "hash": "7fa9a5155d06770634354979ee357ca68809054012779c37f3f0c955e18009f0",
           "importNames": [
             {
               "form": "import",
@@ -624,18 +628,6 @@
             },
             {
               "form": "import",
-              "line": 8,
-              "names": [
-                {
-                  "name": "default"
-                }
-              ],
-              "purl": "pkg:npm/%40mcptoolshop/site-theme",
-              "specifier": "@mcptoolshop/site-theme/components/CodeCardGrid.astro",
-              "typeOnly": false
-            },
-            {
-              "form": "import",
               "line": 9,
               "names": [
                 {
@@ -649,9 +641,11 @@
           ],
           "importOrder": [
             "site/src/styles/global.css",
+            "site/src/components/CodeCardGrid.astro",
             "site/src/site-config.ts"
           ],
           "importsFiles": [
+            "site/src/components/CodeCardGrid.astro",
             "site/src/site-config.ts",
             "site/src/styles/global.css"
           ],
@@ -690,11 +684,11 @@
           "path": "site/src/site-config.ts"
         },
         {
-          "hash": "29ee8df91833e694bdba973126b34a6177de4cf01dab6d9ef7d3126e8e2b67fb",
+          "hash": "485d4ccc47c9ce80c5f2a8caf1bfce84448105201e972ffd6eda68243502f1b6",
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "e3f4ec89a856518947d4917d4a2eaa9e62926466a8f7ef7d4f6ee83df9681273",
+          "hash": "54571ec9e850f520dee324653f04f598a255ea5dcc269cd13b77f92b40fff4ce",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -13179,6 +13173,20 @@
           "pytestStyle": true
         },
         {
+          "exports": [
+            "test_code_card_grid_prevents_320px_overflow_and_exposes_keyboard_focus",
+            "test_global_css_constrains_grid_children_for_reflow",
+            "test_starlight_config_enables_keyboard_focus_on_tables_and_code_without_rehype_plugins",
+            "test_starlight_custom_css_styles_focus_visible_for_scrollable_regions"
+          ],
+          "hash": "50a64e215af2b3a17deedc4fb359d729b3d172899a8fd5fc0d81d4263cebccee",
+          "names": [
+            "site/astro.config.mjs"
+          ],
+          "path": "tests/test_wave_ac_site_a11y.py",
+          "pytestStyle": true
+        },
+        {
           "hash": "990fb6c8ea16f5badf4591faf89bd7759973c784344aa5fe8903aa0fee2c4c97",
           "importsFiles": [
             "src/portlight/app/session.py",
@@ -13641,7 +13649,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         },
         {
           "boundary": "src",
@@ -13651,7 +13659,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 81
+          "files": 82
         },
         {
           "boundary": "tools",
@@ -13728,7 +13736,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 81,
+          "files": 82,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -13878,7 +13886,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "readers": [],
@@ -14139,7 +14147,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 81
+          "files": 82
         },
         {
           "boundary": "tools",
@@ -14229,7 +14237,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 81,
+          "files": 82,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -14558,7 +14566,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 81
+          "files": 82
         },
         {
           "boundary": "tools",
@@ -14658,7 +14666,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 81,
+          "files": 82,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -14894,8 +14902,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "35eebc82834fe7f1381120cee319614c6ac3a2df",
-    "tracked": 277
+    "commit": "c4667f741434264f52124977a150dda73f22c2a9",
+    "tracked": 279
   },
   "landings": [
     {
@@ -15239,7 +15247,7 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 82,
+  "testFiles": 83,
   "testsNotRun": [
     "test/version.test.js"
   ],

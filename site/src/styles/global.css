@@ -1,3 +1,9 @@
 @import "tailwindcss";
 @import "@mcptoolshop/site-theme/styles/theme.css";
 @source "../../node_modules/@mcptoolshop/site-theme";
+
+/* Prevent CSS Grid items (code cards, hero previews) from overflowing 320px viewports (WCAG 1.4.10) */
+.grid > * {
+  min-width: 0;
+}
+

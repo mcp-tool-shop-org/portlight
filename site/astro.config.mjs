@@ -17,6 +17,25 @@ export default defineConfig({
       sidebar: [
         { label: 'Handbook', items: [{ autogenerate: { directory: 'handbook' } }] },
       ],
+      head: [
+        {
+          tag: 'script',
+          content: `(() => {
+  const enableScrollFocus = () => {
+    for (const el of document.querySelectorAll('.sl-markdown-content table, .sl-markdown-content pre')) {
+      if (!el.hasAttribute('tabindex')) {
+        el.setAttribute('tabindex', '0');
+      }
+    }
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', enableScrollFocus, { once: true });
+  } else {
+    enableScrollFocus();
+  }
+})();`,
+        },
+      ],
       customCss: ['./src/styles/starlight-custom.css'],
     }),
   ],
