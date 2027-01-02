@@ -60,121 +60,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 2,
       "assigned": 0,
-      "changed": 4,
+      "changed": 6,
       "moved": 0,
-      "parts": 4,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs site/astro.config.mjs and site/src/.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "site/astro.config.mjs",
-          "site/src/"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added and 4 changed content, across 4 parts.",
+        "sentence": "Nothing structural changed since 2027-01-02; 2 files added and 6 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "1569cf116da01ffcbbe75aed2b9e39e3d902bbaa",
-      "generatedAt": "2027-01-02T05:04:04.732Z"
+      "commit": "35eebc82834fe7f1381120cee319614c6ac3a2df",
+      "generatedAt": "2027-01-02T07:07:40.266Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
-  "changesTogether": [
-    {
-      "a": "src/portlight/app/tui/app.py",
-      "b": "src/portlight/app/tui/screens/dashboard.py",
-      "either": 8,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 5
-    },
-    {
-      "a": "src/portlight/app/cli.py",
-      "b": "src/portlight/app/tui/screens/encounter.py",
-      "either": 10,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 6
-    },
-    {
-      "a": "src/portlight/app/cli.py",
-      "b": "src/portlight/app/session.py",
-      "either": 12,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 7
-    },
-    {
-      "a": "src/portlight/app/tui/app.py",
-      "b": "src/portlight/app/tui/screens/dock.py",
-      "either": 7,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 4
-    },
-    {
-      "a": "src/portlight/app/tui/screens/dashboard.py",
-      "b": "src/portlight/app/tui/screens/dock.py",
-      "either": 8,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 4
-    }
-  ],
+  "changesTogether": [],
   "changesTogetherNote": [
-    "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "35eebc82834fe7f1381120cee319614c6ac3a2df",
-  "defaultBranch": "main",
-  "derived": "13 parts, mostly Python (190 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 5 parts. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run portlight.",
+  "commit": "c4667f741434264f52124977a150dda73f22c2a9",
+  "defaultBranch": "stitch/wave-ac-portlight",
+  "derived": "13 parts, mostly Python (191 files), JavaScript (3), Astro (2), CSS (2), TypeScript (2) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 5 parts. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run portlight.",
   "doors": [
     {
       "checks": [
@@ -200,7 +114,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         },
         {
           "boundary": "src",
@@ -210,7 +124,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 81
+          "files": 82
         },
         {
           "boundary": "tools",
@@ -264,7 +178,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 81
+          "files": 82
         },
         {
           "boundary": "tools",
@@ -279,7 +193,7 @@
         "tests/"
       ],
       "runsCount": 4,
-      "runsMore": 81,
+      "runsMore": 82,
       "sends": [
         "publishes to npm and PyPI",
         "creates a GitHub release",
@@ -320,7 +234,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 81
+          "files": 82
         },
         {
           "boundary": "tools",
@@ -335,7 +249,7 @@
         "tests/"
       ],
       "runsCount": 4,
-      "runsMore": 81,
+      "runsMore": 82,
       "sends": [
         "creates a GitHub release",
         "uploads release-assets/* and files named at run time to the release"
@@ -358,7 +272,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "runs": [
@@ -493,14 +407,14 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T07:07:40.266Z",
+  "generatedAt": "2027-01-02T09:31:01.905Z",
   "limits": [
     "2 imports could not be resolved: `src/portlight/app/tui/screens/encounter.py` imports `portlight.content.weapons`, which is no module on its import path and no declared dependency, twice.",
     "1 write uses a path built at run time and is not named here.",
     "2 writes and 135 reads go to a path their caller passes, not to this repository.",
     "4 writes go to the directory the command is run in (artifacts/) or a path their caller passes, not to this repository.",
     "2 reads go to the directory the command is run in, not to this repository.",
-    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
@@ -566,7 +480,7 @@
   "startReason": "This path follows portlight (a command people run, from pyproject.toml) from its entry, since CI runs only tests, scripts that import no code here and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 82,
+  "testFiles": 83,
   "testedBy": {
     "bin": 0,
     "src": 78,
