@@ -300,6 +300,7 @@ def execute_sell(
     goods_table: dict[str, object] | None = None,
     *,
     seq: int = 0,
+    consumed_slices: list[CargoItem] | None = None,
 ) -> TradeReceipt | str:
     """Sell goods to port. Returns TradeReceipt on success, error string on failure.
 
@@ -330,6 +331,8 @@ def execute_sell(
     # Anti-exploit: cap same-port sellback per lot (not just the first stack)
     # when that lot was acquired at this port within 3 days.
     slices = consume_cargo_fifo(captain.cargo, good_id, qty)
+    if consumed_slices is not None:
+        consumed_slices.extend(slices)
     stock_before = slot.stock_current
     total = 0
     for sl in slices:

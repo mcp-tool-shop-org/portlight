@@ -1478,7 +1478,18 @@ def world_to_dict(
         "version": CURRENT_SAVE_VERSION,
         "captain": _captain_to_dict(world.captain),
         "ports": {pid: _port_to_dict(p) for pid, p in world.ports.items()},
-        "routes": [{"port_a": r.port_a, "port_b": r.port_b, "distance": r.distance, "danger": r.danger, "min_ship_class": r.min_ship_class} for r in world.routes],
+        "routes": [
+            {
+                "port_a": r.port_a,
+                "port_b": r.port_b,
+                "distance": r.distance,
+                "danger": r.danger,
+                "min_ship_class": r.min_ship_class,
+                "lore_name": r.lore_name,
+                "lore": r.lore,
+            }
+            for r in world.routes
+        ],
         "voyage": _voyage_to_dict(world.voyage) if world.voyage else None,
         "day": world.day,
         "seed": world.seed,
@@ -1488,6 +1499,8 @@ def world_to_dict(
         "contract_board": _board_to_dict(board) if board else None,
         "infrastructure": _infra_to_dict(infra) if infra else None,
     }
+    if world.rng_state is not None:
+        d["rng_state"] = world.rng_state
     if campaign is not None:
         d["campaign"] = _campaign_to_dict(campaign)
     if narrative is not None:
@@ -1503,7 +1516,21 @@ def _route_from_dict(d: dict) -> Route:
         distance=_require_int(d["distance"], "route.distance"),
         danger=float(_require_num(d.get("danger", 0.1), "route.danger")),
         min_ship_class=_require_str(d.get("min_ship_class", "sloop"), "route.min_ship_class"),
+        lore_name=_require_str(d.get("lore_name", ""), "route.lore_name"),
+        lore=_require_str(d.get("lore", ""), "route.lore"),
     )
+
+
+def _rng_state_from_dict(raw) -> list | None:
+    if raw is None:
+        return None
+    items = _require_list(raw, "rng_state")
+    if len(items) != 3:
+        raise ValueError("rng_state must be a 3-element list")
+    version = _require_int(items[0], "rng_state[0]")
+    internal = [_require_int(v, "rng_state[1][]") for v in _require_list(items[1], "rng_state[1]")]
+    gauss_next = None if items[2] is None else float(_require_num(items[2], "rng_state[2]"))
+    return [version, internal, gauss_next]
 
 
 def world_from_dict(d: dict) -> tuple[WorldState, ReceiptLedger, ContractBoard, InfrastructureState, CampaignState, NarrativeState]:
@@ -1522,6 +1549,7 @@ def world_from_dict(d: dict) -> tuple[WorldState, ReceiptLedger, ContractBoard, 
         seed=_require_int(d.get("seed", 0), "world.seed"),
         culture=culture,
         pirates=pirates,
+        rng_state=_rng_state_from_dict(d.get("rng_state")),
     )
     ledger = _ledger_from_dict(d["ledger"]) if d.get("ledger") is not None else ReceiptLedger()
     board = _board_from_dict(d["contract_board"]) if d.get("contract_board") is not None else ContractBoard()

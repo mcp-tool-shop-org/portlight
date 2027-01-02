@@ -753,10 +753,10 @@ def _infra_credit_draw(app, session: "GameSession") -> None:
 
 def _infra_credit_repay(app, session: "GameSession") -> None:
     cred = session.infra.credit
-    if cred is None or not cred.active:
+    total_owed = (cred.outstanding + cred.interest_accrued) if cred is not None else 0
+    if cred is None or (not cred.active and total_owed <= 0):
         app.notify("No credit line established.", severity="warning")
         return
-    total_owed = cred.outstanding + cred.interest_accrued
     if total_owed <= 0:
         app.notify("No outstanding debt.", severity="warning")
         return
