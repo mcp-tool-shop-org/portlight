@@ -588,6 +588,8 @@ class GameSession:
         elif not result.draw:
             self.world.pirates.duels_lost += 1
         self.world.pirates.pending_duel = None
+        self.world.pirates.encounter_phase = ""
+        self.world.pirates.encounter_state = {}
 
     # --- Trading ---
 

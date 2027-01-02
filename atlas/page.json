@@ -48,47 +48,49 @@
       "kind": "part",
       "name": "tests",
       "partLabel": "tests"
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "site",
+      "partLabel": "the site"
     }
   ],
   "changes": {
     "fileCounts": {
       "added": 1,
       "assigned": 0,
-      "changed": 13,
+      "changed": 4,
       "moved": 0,
-      "parts": 3,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs site/astro.config.mjs and site/src/.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "site/astro.config.mjs",
+          "site/src/"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-17; 1 file added and 13 changed content.",
+        "sentence": "1 file added and 4 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "821ac969fff32faa3457ff7f5be6f2ea6930c0a2",
-      "generatedAt": "2026-12-17T00:47:11.594Z"
+      "commit": "1569cf116da01ffcbbe75aed2b9e39e3d902bbaa",
+      "generatedAt": "2027-01-02T05:04:04.732Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
-    {
-      "a": "src/portlight/app/cli.py",
-      "b": "src/portlight/app/session.py",
-      "either": 11,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 7
-    },
     {
       "a": "src/portlight/app/tui/app.py",
       "b": "src/portlight/app/tui/screens/dashboard.py",
@@ -118,16 +120,61 @@
       ],
       "relation": "inside",
       "shared": 6
+    },
+    {
+      "a": "src/portlight/app/cli.py",
+      "b": "src/portlight/app/session.py",
+      "either": 12,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 7
+    },
+    {
+      "a": "src/portlight/app/tui/app.py",
+      "b": "src/portlight/app/tui/screens/dock.py",
+      "either": 7,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 4
+    },
+    {
+      "a": "src/portlight/app/tui/screens/dashboard.py",
+      "b": "src/portlight/app/tui/screens/dock.py",
+      "either": 8,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 4
     }
   ],
   "changesTogetherNote": [
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "1569cf116da01ffcbbe75aed2b9e39e3d902bbaa",
+  "commit": "35eebc82834fe7f1381120cee319614c6ac3a2df",
   "defaultBranch": "main",
-  "derived": "13 parts, mostly Python (189 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 7 doors; CI, Release and Release Binaries each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run portlight.",
+  "derived": "13 parts, mostly Python (190 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 5 parts. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run portlight.",
   "doors": [
     {
       "checks": [
@@ -151,6 +198,11 @@
           "files": 2
         },
         {
+          "boundary": "site",
+          "depth": 0,
+          "files": 5
+        },
+        {
           "boundary": "src",
           "depth": 0,
           "files": 104
@@ -158,7 +210,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 80
+          "files": 81
         },
         {
           "boundary": "tools",
@@ -167,9 +219,11 @@
         }
       ],
       "runs": [
-        "tests/"
+        "tests/",
+        "site/astro.config.mjs",
+        "site/src/"
       ],
-      "runsCount": 1,
+      "runsCount": 3,
       "runsMore": 0,
       "sends": [
         "uploads coverage to Codecov"
@@ -210,7 +264,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 80
+          "files": 81
         },
         {
           "boundary": "tools",
@@ -225,7 +279,7 @@
         "tests/"
       ],
       "runsCount": 4,
-      "runsMore": 80,
+      "runsMore": 81,
       "sends": [
         "publishes to npm and PyPI",
         "creates a GitHub release",
@@ -266,7 +320,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 80
+          "files": 81
         },
         {
           "boundary": "tools",
@@ -281,7 +335,7 @@
         "tests/"
       ],
       "runsCount": 4,
-      "runsMore": 80,
+      "runsMore": 81,
       "sends": [
         "creates a GitHub release",
         "uploads release-assets/* and files named at run time to the release"
@@ -439,7 +493,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T05:04:04.732Z",
+  "generatedAt": "2027-01-02T07:07:40.266Z",
   "limits": [
     "2 imports could not be resolved: `src/portlight/app/tui/screens/encounter.py` imports `portlight.content.weapons`, which is no module on its import path and no declared dependency, twice.",
     "1 write uses a path built at run time and is not named here.",
@@ -509,13 +563,13 @@
     "src/portlight/content/factions.py",
     "src/portlight/engine/models.py"
   ],
-  "startReason": "This path follows portlight (a command people run, from pyproject.toml) from its entry, since CI runs only tests and checks.",
+  "startReason": "This path follows portlight (a command people run, from pyproject.toml) from its entry, since CI runs only tests, scripts that import no code here and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 81,
+  "testFiles": 82,
   "testedBy": {
     "bin": 0,
-    "src": 77,
+    "src": 78,
     "tools": 1
   },
   "testedCodeParts": 3,

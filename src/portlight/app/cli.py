@@ -927,8 +927,8 @@ def duel(
     elif not result.draw:
         s.world.pirates.duels_lost += 1
 
-    # Clear pending duel
-    s.world.pirates.pending_duel = None
+    # Clear pending duel and any stale active encounter state
+    _clear_encounter(s)
     s._save()
 
 

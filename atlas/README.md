@@ -1,20 +1,21 @@
 # portlight: how it works
 
-Mapped at 2027-01-02 from commit 1569cf1 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 35eebc8 by Atlas 1.28.0.
 
 ## What this is
 
-13 parts, mostly Python (189 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 7 doors; CI, Release and Release Binaries each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run portlight.
+13 parts, mostly Python (190 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 5 parts. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run portlight.
 
-## What changed since 2026-12-17 (821ac96)
+## What changed since 2027-01-02 (1569cf1)
 
-Nothing structural changed since 2026-12-17; 1 file added and 13 changed content.
+- CI now also runs site/astro.config.mjs and site/src/.
+- 1 file added and 4 changed content, across 4 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 11 paths; or by hand. Runs tests/; checks fuzz/ and src/.
-2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 80 more; checks fuzz/ and src/.
-3. **Release Binaries.** By hand. Runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 80 more; checks fuzz/ and src/.
+1. **CI.** On a pull request to main; on a push to main touching 11 paths; or by hand. Runs tests/, site/astro.config.mjs and site/src/; checks fuzz/ and src/.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 81 more; checks fuzz/ and src/.
+3. **Release Binaries.** By hand. Runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 81 more; checks fuzz/ and src/.
 4. **Deploy Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 18 * * 1`), Monday at 18:29 UTC; or by hand. Runs no file this map can see.
 6. **portlight** (a command people run, from package.json). Runs bin/portlight.js.
@@ -22,7 +23,7 @@ Nothing structural changed since 2026-12-17; 1 file added and 13 changed content
 
 ## What happens through CI
 
-1. The workflow runs tests/ in tests; it checks fuzz/ in fuzz and src/ in src.
+1. The workflow runs site/astro.config.mjs and site/src/ in the site and tests/ in tests; it checks fuzz/ in fuzz and src/ in src.
 2. That reaches tools (1 file).
 3. It writes to artifacts/balance/balance-report.json and artifacts/balance/balance-report.md.
 4. It uploads coverage to Codecov.
@@ -33,9 +34,9 @@ Nothing structural changed since 2026-12-17; 1 file added and 13 changed content
 
 ## The other doors
 
-**Release** runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 80 more, checks fuzz/ and src/, reaches tools, writes to artifacts/balance/balance-report.json and artifacts/balance/balance-report.md, publishes to npm and PyPI, creates a GitHub release, and uploads release-assets/* and files named at run time to the release.
+**Release** runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 81 more, checks fuzz/ and src/, reaches tools, writes to artifacts/balance/balance-report.json and artifacts/balance/balance-report.md, publishes to npm and PyPI, creates a GitHub release, and uploads release-assets/* and files named at run time to the release.
 
-**Release Binaries** runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 80 more, checks fuzz/ and src/, reaches tools, writes to artifacts/balance/balance-report.json and artifacts/balance/balance-report.md, creates a GitHub release, and uploads release-assets/* and files named at run time to the release.
+**Release Binaries** runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 81 more, checks fuzz/ and src/, reaches tools, writes to artifacts/balance/balance-report.json and artifacts/balance/balance-report.md, creates a GitHub release, and uploads release-assets/* and files named at run time to the release.
 
 **Deploy Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -51,16 +52,19 @@ Nothing structural changed since 2026-12-17; 1 file added and 13 changed content
 - **fuzz** is imported only from tests, by 1 part (tests), and sits on the path of 3 doors.
 - **tools** is imported only from tests, by 1 part (tests), and sits on the path of 3 doors.
 - **tests** is imported by no other part and sits on the path of 3 doors.
+- **the site** is imported by no other part and sits on the path of 2 doors.
 
 ## What tends to change together
 
-- **src/portlight/app/cli.py** and **src/portlight/app/session.py** changed together in 7 of 11 commits, inside the src part.
 - **src/portlight/app/tui/app.py** and **src/portlight/app/tui/screens/dashboard.py** changed together in 5 of 8 commits, inside the src part.
 - **src/portlight/app/cli.py** and **src/portlight/app/tui/screens/encounter.py** changed together in 6 of 10 commits, inside the src part.
+- **src/portlight/app/cli.py** and **src/portlight/app/session.py** changed together in 7 of 12 commits, inside the src part.
+- **src/portlight/app/tui/app.py** and **src/portlight/app/tui/screens/dock.py** changed together in 4 of 7 commits, inside the src part.
+- **src/portlight/app/tui/screens/dashboard.py** and **src/portlight/app/tui/screens/dock.py** changed together in 4 of 8 commits, inside the src part.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
@@ -93,7 +97,7 @@ People write .github/, docs/, the repository root and site/. The data in world-m
 
 src/portlight/app/cli.py → src/portlight/app/session.py → src/portlight/engine/encounter.py → src/portlight/content/factions.py → src/portlight/engine/models.py
 
-Read those in order to follow one run of portlight end to end. This path follows portlight (a command people run, from pyproject.toml) from its entry, since CI runs only tests and checks.
+Read those in order to follow one run of portlight end to end. This path follows portlight (a command people run, from pyproject.toml) from its entry, since CI runs only tests, scripts that import no code here and checks.
 
 Beside the path, src/portlight/app/cli.py also calls src/portlight/engine/ship_stats.py and src/portlight/engine/naval.py. Beside the path, src/portlight/app/session.py also calls src/portlight/content/armor.py, src/portlight/content/melee_weapons.py, src/portlight/content/ranged_weapons.py, src/portlight/content/fighting_styles.py and 2 more files. Beside the path, src/portlight/engine/encounter.py also calls src/portlight/engine/naval.py.
 

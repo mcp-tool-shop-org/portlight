@@ -44,7 +44,9 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
+      fail-fast: false
       matrix:
         python-version: ['3.11', '3.12']
     env:
@@ -58,6 +60,7 @@ jobs:
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          enable-cache: true
           python-version: ${{ matrix.python-version }}
 
       # The committed Atlas map (atlas/) must match the tree. Atlas needs
@@ -71,7 +74,16 @@ jobs:
 
       - name: Atlas check
         if: matrix.python-version == '3.12'
+        env:
+          npm_config_ignore_scripts: 'true'
         run: npx --yes @dogfood-lab/atlas@1.28.0 check
+
+      - name: Build docs site
+        if: matrix.python-version == '3.12'
+        working-directory: site
+        run: |
+          npm ci --ignore-scripts
+          npm run build
 
       - name: Install locked dependencies
         run: uv sync --frozen --all-extras --dev
