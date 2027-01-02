@@ -5,6 +5,13 @@
   --sl-color-accent-high: #fbbf24;
 }
 
+/* Darker amber on light surfaces for WCAG 2.2 AA/AAA contrast (>= 6.5:1 on #f6f7f9/#ffffff) */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #fef3c7;
+  --sl-color-accent: #92400e;
+  --sl-color-accent-high: #78350f;
+}
+
 html[data-theme='dark'] {
   --sl-color-bg: #09090b;
   --sl-color-hairline: #27272a;
