@@ -652,3 +652,4 @@ class WorldState:
     seed: int = 0                    # RNG seed for reproducibility
     culture: CulturalState = field(default_factory=CulturalState)
     pirates: PirateState = field(default_factory=PirateState)
+    rng_state: list | None = None    # JSON-safe random.Random.getstate() snapshot

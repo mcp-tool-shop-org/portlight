@@ -479,11 +479,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "471230a6f8657444375171897cf7361b8b39d0071bb96f1a43bcd59ff8874998",
+          "hash": "250fc88d7d64b477b6622538cdd602165a675f54de5e114913c49e5987ca3745",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "63a61399952881dd17c519861ed0f6b679428904685fe28e95b847e10d8ce458",
+          "hash": "945cb15b15b2aa4e4edb28de4bd4ecd19927d3559ac7de5aaae8d208e4db354f",
           "path": "site/package.json"
         },
         {
@@ -3571,7 +3571,7 @@
                 {
                   "inner": [
                     {
-                      "line": 287,
+                      "line": 293,
                       "name": "EncounterState",
                       "target": {
                         "file": "src/portlight/engine/models.py"
@@ -3789,12 +3789,12 @@
                   "inner": [
                     {
                       "branch": "lost <= 0",
-                      "line": 108,
+                      "line": 114,
                       "name": "sync_crew",
                       "target": null
                     },
                     {
-                      "line": 147,
+                      "line": 153,
                       "name": "sync_crew",
                       "target": null
                     }
@@ -3815,14 +3815,14 @@
                 {
                   "inner": [
                     {
-                      "line": 172,
+                      "line": 178,
                       "name": "max_fleet_size",
                       "target": {
                         "file": "src/portlight/engine/models.py"
                       }
                     },
                     {
-                      "line": 172,
+                      "line": 178,
                       "name": "can_capture_prize",
                       "target": {
                         "file": "src/portlight/engine/encounter.py"
@@ -3855,12 +3855,12 @@
                   "inner": [
                     {
                       "branch": "lost <= 0",
-                      "line": 108,
+                      "line": 114,
                       "name": "sync_crew",
                       "target": null
                     },
                     {
-                      "line": 147,
+                      "line": 153,
                       "name": "sync_crew",
                       "target": null
                     }
@@ -5407,25 +5407,25 @@
             {
               "in": "list_save_slots",
               "kind": "except",
-              "line": 423
+              "line": 429
             },
             {
               "in": "captain_template",
               "kind": "except",
-              "line": 495
+              "line": 501
             },
             {
               "in": "hire_crew",
               "kind": "except",
-              "line": 1288
+              "line": 1335
             },
             {
               "in": "fire_crew",
               "kind": "except",
-              "line": 1564
+              "line": 1626
             }
           ],
-          "hash": "8b5af5da8c3ab53266bf51b873ecfb82d56b6d557d371ebe08cde4d3ea578b38",
+          "hash": "db169a0652e99b823bdbd37bd30d60e1b53413c6c531de9fd78059858721e871",
           "importsFiles": [
             "src/portlight/content/armor.py",
             "src/portlight/content/campaign.py",
@@ -5471,13 +5471,35 @@
             {
               "calls": [
                 {
+                  "line": 74,
+                  "name": "cargo_weight",
+                  "target": {
+                    "file": "src/portlight/engine/economy.py"
+                  }
+                },
+                {
+                  "line": 80,
+                  "name": "item_weight",
+                  "target": {
+                    "file": "src/portlight/engine/economy.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_trim_cargo_to_capacity"
+            },
+            {
+              "calls": [
+                {
                   "branch": "lost <= 0",
-                  "line": 108,
+                  "line": 114,
                   "name": "sync_crew",
                   "target": null
                 },
                 {
-                  "line": 147,
+                  "line": 153,
                   "name": "sync_crew",
                   "target": null
                 }
@@ -5490,14 +5512,14 @@
             {
               "calls": [
                 {
-                  "line": 172,
+                  "line": 178,
                   "name": "max_fleet_size",
                   "target": {
                     "file": "src/portlight/engine/models.py"
                   }
                 },
                 {
-                  "line": 172,
+                  "line": 178,
                   "name": "can_capture_prize",
                   "target": {
                     "file": "src/portlight/engine/encounter.py"
@@ -5512,14 +5534,14 @@
             {
               "calls": [
                 {
-                  "line": 178,
+                  "line": 184,
                   "name": "prize_template_id",
                   "target": {
                     "file": "src/portlight/engine/encounter.py"
                   }
                 },
                 {
-                  "line": 179,
+                  "line": 185,
                   "name": "get",
                   "target": {
                     "file": "src/portlight/content/ships.py"
@@ -5534,7 +5556,7 @@
             {
               "calls": [
                 {
-                  "line": 172,
+                  "line": 178,
                   "name": "max_fleet_size",
                   "target": {
                     "file": "src/portlight/engine/models.py"
@@ -5542,7 +5564,7 @@
                   "via": "naval_capture_gate"
                 },
                 {
-                  "line": 172,
+                  "line": 178,
                   "name": "can_capture_prize",
                   "target": {
                     "file": "src/portlight/engine/encounter.py"
@@ -5550,7 +5572,7 @@
                   "via": "naval_capture_gate"
                 },
                 {
-                  "line": 178,
+                  "line": 184,
                   "name": "prize_template_id",
                   "target": {
                     "file": "src/portlight/engine/encounter.py"
@@ -5558,7 +5580,7 @@
                   "via": "prize_crew_limits"
                 },
                 {
-                  "line": 179,
+                  "line": 185,
                   "name": "get",
                   "target": {
                     "file": "src/portlight/content/ships.py"
@@ -5566,7 +5588,7 @@
                   "via": "prize_crew_limits"
                 },
                 {
-                  "line": 207,
+                  "line": 213,
                   "name": "capture_prize",
                   "target": {
                     "file": "src/portlight/engine/encounter.py"
@@ -5581,7 +5603,7 @@
             {
               "calls": [
                 {
-                  "line": 287,
+                  "line": 293,
                   "name": "EncounterState",
                   "target": {
                     "file": "src/portlight/engine/models.py"
@@ -5596,31 +5618,17 @@
             {
               "calls": [
                 {
-                  "line": 324,
+                  "line": 330,
                   "name": "get",
                   "target": {
                     "file": "src/portlight/content/armor.py"
                   }
                 },
                 {
-                  "line": 325,
+                  "line": 331,
                   "name": "get",
                   "target": {
                     "file": "src/portlight/content/melee_weapons.py"
-                  }
-                },
-                {
-                  "line": 326,
-                  "name": "get",
-                  "target": {
-                    "file": "src/portlight/content/ranged_weapons.py"
-                  }
-                },
-                {
-                  "line": 328,
-                  "name": "get",
-                  "target": {
-                    "file": "src/portlight/content/fighting_styles.py"
                   }
                 },
                 {
@@ -5631,14 +5639,28 @@
                   }
                 },
                 {
-                  "line": 343,
+                  "line": 334,
+                  "name": "get",
+                  "target": {
+                    "file": "src/portlight/content/fighting_styles.py"
+                  }
+                },
+                {
+                  "line": 338,
+                  "name": "get",
+                  "target": {
+                    "file": "src/portlight/content/ranged_weapons.py"
+                  }
+                },
+                {
+                  "line": 349,
                   "name": "get",
                   "target": {
                     "file": "src/portlight/content/injuries.py"
                   }
                 },
                 {
-                  "line": 372,
+                  "line": 378,
                   "name": "get",
                   "target": {
                     "file": "src/portlight/content/upgrades.py"
@@ -5737,7 +5759,7 @@
             "execute_save_picker",
             "execute_shipyard_flow"
           ],
-          "hash": "ddad63ebc0a8aae380f1ecf56bdc0df9ee99439517e630c24c92c1635b290627",
+          "hash": "a277dbcaacaa7106f0666e0050b5fa0c030c9518ee64208c21d6c787a7378250",
           "importOrder": [
             "src/portlight/app/session.py",
             "src/portlight/content/upgrades.py",
@@ -8635,7 +8657,7 @@
             "tick_markets",
             "work_docks"
           ],
-          "hash": "252c6a67207dfb551c241e4711161273e76ec55bad9b01a8e3745a714cc0c511",
+          "hash": "b3164eaa880b129744c21166cc00d4f9007cec1c42bd6d8f21dd40e623310486",
           "importsFiles": [
             "src/portlight/content/goods.py",
             "src/portlight/content/seasons.py",
@@ -8750,7 +8772,7 @@
                   "via": "consume_cargo_fifo"
                 },
                 {
-                  "line": 354,
+                  "line": 357,
                   "name": "TradeReceipt",
                   "target": {
                     "file": "src/portlight/receipts/models.py"
@@ -8765,7 +8787,7 @@
             {
               "calls": [
                 {
-                  "line": 379,
+                  "line": 382,
                   "name": "randint",
                   "target": null
                 }
@@ -9120,7 +9142,7 @@
             "sell_docked_ship",
             "transfer_cargo"
           ],
-          "hash": "6ce001cbb36db01bf2ce88fe38940b70fcaeacee699ec89b77a0628ad5136287",
+          "hash": "8af0f9cdd59570fcee1968ee21c2296d43e0be1c1b314f74fd5ba6a4ba4ded4b",
           "importOrder": [
             "src/portlight/engine/models.py",
             "src/portlight/content/upgrades.py",
@@ -9176,7 +9198,7 @@
             "warehouse_summary",
             "withdraw_cargo"
           ],
-          "hash": "a660017ade792ed5992b13862e186598e955c2650f02c86e27c42404c500f1c5",
+          "hash": "90a6636b42a976eff9a9599f3ba7528bf54a8947de7d1bea9c3617567152f6ba",
           "importsFiles": [
             "src/portlight/content/infrastructure.py",
             "src/portlight/content/upgrades.py",
@@ -9205,21 +9227,21 @@
             {
               "calls": [
                 {
-                  "line": 263,
+                  "line": 265,
                   "name": "cargo_quantity",
                   "target": {
                     "file": "src/portlight/engine/economy.py"
                   }
                 },
                 {
-                  "line": 267,
+                  "line": 269,
                   "name": "item_weight",
                   "target": {
                     "file": "src/portlight/engine/economy.py"
                   }
                 },
                 {
-                  "line": 271,
+                  "line": 273,
                   "name": "consume_cargo_fifo",
                   "target": {
                     "file": "src/portlight/engine/economy.py"
@@ -9234,14 +9256,14 @@
             {
               "calls": [
                 {
-                  "line": 329,
+                  "line": 331,
                   "name": "resolve_cargo_capacity",
                   "target": {
                     "file": "src/portlight/engine/ship_stats.py"
                   }
                 },
                 {
-                  "line": 329,
+                  "line": 331,
                   "name": "UPGRADES",
                   "passed": true,
                   "target": {
@@ -9249,21 +9271,21 @@
                   }
                 },
                 {
-                  "line": 330,
+                  "line": 332,
                   "name": "cargo_weight",
                   "target": {
                     "file": "src/portlight/engine/economy.py"
                   }
                 },
                 {
-                  "line": 331,
+                  "line": 333,
                   "name": "item_weight",
                   "target": {
                     "file": "src/portlight/engine/economy.py"
                   }
                 },
                 {
-                  "line": 363,
+                  "line": 365,
                   "name": "CargoItem",
                   "target": {
                     "file": "src/portlight/engine/models.py"
@@ -9278,14 +9300,14 @@
             {
               "calls": [
                 {
-                  "line": 434,
+                  "line": 436,
                   "name": "get_broker_spec",
                   "target": {
                     "file": "src/portlight/content/infrastructure.py"
                   }
                 },
                 {
-                  "line": 466,
+                  "line": 468,
                   "name": "get_license_spec",
                   "target": {
                     "file": "src/portlight/content/infrastructure.py"
@@ -9300,7 +9322,7 @@
             {
               "calls": [
                 {
-                  "line": 599,
+                  "line": 601,
                   "name": "get_trust_tier",
                   "target": {
                     "file": "src/portlight/engine/reputation.py"
@@ -9315,7 +9337,7 @@
             {
               "calls": [
                 {
-                  "line": 599,
+                  "line": 601,
                   "name": "get_trust_tier",
                   "target": {
                     "file": "src/portlight/engine/reputation.py"
@@ -9331,7 +9353,7 @@
             {
               "calls": [
                 {
-                  "line": 700,
+                  "line": 702,
                   "name": "get_broker_spec",
                   "target": {
                     "file": "src/portlight/content/infrastructure.py"
@@ -9346,7 +9368,7 @@
             {
               "calls": [
                 {
-                  "line": 893,
+                  "line": 895,
                   "name": "get_policy_spec",
                   "target": {
                     "file": "src/portlight/content/infrastructure.py"
@@ -9361,7 +9383,7 @@
             {
               "calls": [
                 {
-                  "line": 1017,
+                  "line": 1019,
                   "name": "get_trust_tier",
                   "target": {
                     "file": "src/portlight/engine/reputation.py"
@@ -9376,7 +9398,7 @@
             {
               "calls": [
                 {
-                  "line": 1017,
+                  "line": 1019,
                   "name": "get_trust_tier",
                   "target": {
                     "file": "src/portlight/engine/reputation.py"
@@ -9392,7 +9414,7 @@
             {
               "calls": [
                 {
-                  "line": 1156,
+                  "line": 1158,
                   "name": "get_credit_spec",
                   "target": {
                     "file": "src/portlight/content/infrastructure.py"
@@ -9735,7 +9757,7 @@
             "get_season",
             "max_fleet_size"
           ],
-          "hash": "30ecfdc1996c2c11e5b2ac5fc567068fe9864d859316cc2bc95dbbb2e7afd526",
+          "hash": "c3de13d974d6ace6e98071482b986822e2c2216fc46465f05e5c84924f7842c5",
           "path": "src/portlight/engine/models.py"
         },
         {
@@ -9938,12 +9960,13 @@
             "get_inspection_modifier",
             "get_service_modifier",
             "get_trust_tier",
+            "record_contract_outcome",
             "record_inspection_outcome",
             "record_port_arrival",
             "record_trade_outcome",
             "tick_reputation"
           ],
-          "hash": "dfb03177c14d9e4304feddc70703599d91dceb48923692ff452f573e0f842583",
+          "hash": "e05d852d5d491cd343a5f9dca8f8e668b9cde8074afaaee68fafe6bf14bdbbf6",
           "importsFiles": [
             "src/portlight/engine/models.py"
           ],
@@ -10010,27 +10033,32 @@
               "line": 433
             },
             {
-              "in": "load_game",
-              "kind": "except",
-              "line": 1573
+              "in": "_rng_state_from_dict",
+              "kind": "raise",
+              "line": 1529
             },
             {
               "in": "load_game",
               "kind": "except",
-              "line": 1578
+              "line": 1601
+            },
+            {
+              "in": "load_game",
+              "kind": "except",
+              "line": 1606
             },
             {
               "in": "load_game",
               "kind": "raise",
-              "line": 1579
+              "line": 1607
             },
             {
               "in": "load_game",
               "kind": "except",
-              "line": 1580
+              "line": 1608
             }
           ],
-          "hash": "a7a72435a730d3fae38c8ba41586ff60afc3641f698a9a504d7acbe527d011ff",
+          "hash": "df86d2905bba2c827f4a18ac00b497d8642182b38fc0fca77339e82aa4a1d058",
           "importOrder": [
             "src/portlight/engine/models.py",
             "src/portlight/engine/contracts.py",
@@ -10612,7 +10640,7 @@
               "line": 43
             }
           ],
-          "hash": "2a33dfe2e41cd0b49012c4a62c6d818aae197c3904a10c523d8b8663e6cc6e7f",
+          "hash": "781358602f82687510249b37266957e69ac8c075c74035ca1e29185d8c1e3977",
           "importOrder": [
             "src/portlight/engine/models.py",
             "src/portlight/engine/captain_identity.py",
@@ -11693,7 +11721,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 130,
+          "reads": 135,
           "where": [
             "caller"
           ],
@@ -11715,13 +11743,13 @@
           "writes": 0
         }
       ],
-      "outsideReads": 132,
+      "outsideReads": 137,
       "outsideWrites": 6,
       "role": "code",
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 76,
+      "testedBy": 77,
       "unresolvedNamed": [
         {
           "path": "src/portlight/app/tui/screens/encounter.py",
@@ -11929,10 +11957,21 @@
           "pytestStyle": true
         },
         {
-          "hash": "cb1c8868d3d6f3612415e29bf8c4f607abcce4a6e8a6beace1bce023c53edd8b",
-          "importsFiles": [
+          "hash": "6233d45f678a7d81e68b71a4b912170cb2cdb710ce739f5a164cb880a1502810",
+          "importOrder": [
             "src/portlight/content/world.py",
             "src/portlight/engine/contracts.py",
+            "src/portlight/engine/voyage.py",
+            "src/portlight/app/session.py",
+            "src/portlight/content/goods.py",
+            "src/portlight/engine/economy.py"
+          ],
+          "importsFiles": [
+            "src/portlight/app/session.py",
+            "src/portlight/content/goods.py",
+            "src/portlight/content/world.py",
+            "src/portlight/engine/contracts.py",
+            "src/portlight/engine/economy.py",
             "src/portlight/engine/voyage.py"
           ],
           "path": "tests/test_breach.py",
@@ -13094,11 +13133,12 @@
           "pytestStyle": true
         },
         {
-          "hash": "2f14985b79bea69a7e821eab5406c0559e28931659882c4b56e0e04e7c87b4b6",
+          "hash": "905f9107f20b6d638a2b02b3adb7e7d5f9bbba23653bdbd756cad3d585c163b1",
           "importOrder": [
             "src/portlight/content/world.py",
             "src/portlight/engine/models.py",
             "src/portlight/engine/voyage.py",
+            "src/portlight/engine/__init__.py",
             "src/portlight/app/views.py",
             "src/portlight/content/ships.py"
           ],
@@ -13106,6 +13146,7 @@
             "src/portlight/app/views.py",
             "src/portlight/content/ships.py",
             "src/portlight/content/world.py",
+            "src/portlight/engine/__init__.py",
             "src/portlight/engine/models.py",
             "src/portlight/engine/voyage.py"
           ],
@@ -13120,6 +13161,28 @@
           ],
           "path": "tests/test_voyage_culture.py",
           "pytestStyle": true
+        },
+        {
+          "hash": "990fb6c8ea16f5badf4591faf89bd7759973c784344aa5fe8903aa0fee2c4c97",
+          "importsFiles": [
+            "src/portlight/app/session.py",
+            "src/portlight/app/tui/screens/dock.py",
+            "src/portlight/content/infrastructure.py",
+            "src/portlight/content/ships.py",
+            "src/portlight/content/upgrades.py",
+            "src/portlight/content/world.py",
+            "src/portlight/engine/contracts.py",
+            "src/portlight/engine/economy.py",
+            "src/portlight/engine/fleet.py",
+            "src/portlight/engine/infrastructure.py",
+            "src/portlight/engine/models.py",
+            "src/portlight/engine/save.py",
+            "src/portlight/engine/ship_stats.py",
+            "src/portlight/engine/voyage.py"
+          ],
+          "path": "tests/test_wave_l_invariants.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
         },
         {
           "hash": "492fb07a4ac8f6e166ba20a0502c26391afa44fa763b7da9a2920c5395876207",
@@ -13559,7 +13622,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 79
+          "files": 80
         },
         {
           "boundary": "tools",
@@ -13621,7 +13684,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 79,
+          "files": 80,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -14032,7 +14095,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 79
+          "files": 80
         },
         {
           "boundary": "tools",
@@ -14122,7 +14185,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 79,
+          "files": 80,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -14451,7 +14514,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 79
+          "files": 80
         },
         {
           "boundary": "tools",
@@ -14551,7 +14614,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 79,
+          "files": 80,
           "job": "test",
           "junit": true,
           "runner": "pytest",
@@ -14787,8 +14850,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "821ac969fff32faa3457ff7f5be6f2ea6930c0a2",
-    "tracked": 275
+    "commit": "1569cf116da01ffcbbe75aed2b9e39e3d902bbaa",
+    "tracked": 276
   },
   "landings": [
     {
@@ -15071,8 +15134,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^2.2.0",
-      "version": "2.2.0",
+      "range": "^2.4.3",
+      "version": "2.4.3",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -15132,7 +15195,7 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 80,
+  "testFiles": 81,
   "testsNotRun": [
     "test/version.test.js"
   ],

@@ -52,48 +52,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 1,
       "assigned": 0,
-      "changed": 8,
+      "changed": 13,
       "moved": 0,
-      "parts": 5,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "tests now imports tools.",
-        "subjects": [
-          "tests",
-          "tools"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "tools/playtest_bridge.py is now read by tests/test_playtest_bridge.py.",
-        "subjects": [
-          "tools/playtest_bridge.py",
-          "tests/test_playtest_bridge.py"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "4 files added and 8 changed content, across 5 parts.",
+        "sentence": "Nothing structural changed since 2026-12-17; 1 file added and 13 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "bd680f4e8461268fb1a5af2297da453bc9638ea1",
-      "generatedAt": "2026-12-08T10:47:50.398Z"
+      "commit": "821ac969fff32faa3457ff7f5be6f2ea6930c0a2",
+      "generatedAt": "2026-12-17T00:47:11.594Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
       "a": "src/portlight/app/cli.py",
       "b": "src/portlight/app/session.py",
-      "either": 10,
+      "either": 11,
       "partLabels": [
         "src",
         "src"
@@ -134,21 +118,6 @@
       ],
       "relation": "inside",
       "shared": 6
-    },
-    {
-      "a": "src/portlight/app/session.py",
-      "b": "src/portlight/app/tui/screens/encounter.py",
-      "either": 10,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 5
     }
   ],
   "changesTogetherNote": [
@@ -156,9 +125,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "821ac969fff32faa3457ff7f5be6f2ea6930c0a2",
+  "commit": "1569cf116da01ffcbbe75aed2b9e39e3d902bbaa",
   "defaultBranch": "main",
-  "derived": "13 parts, mostly Python (188 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 7 doors; CI, Release and Release Binaries each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run portlight.",
+  "derived": "13 parts, mostly Python (189 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 7 doors; CI, Release and Release Binaries each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run portlight.",
   "doors": [
     {
       "checks": [
@@ -189,7 +158,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 79
+          "files": 80
         },
         {
           "boundary": "tools",
@@ -241,7 +210,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 79
+          "files": 80
         },
         {
           "boundary": "tools",
@@ -256,7 +225,7 @@
         "tests/"
       ],
       "runsCount": 4,
-      "runsMore": 79,
+      "runsMore": 80,
       "sends": [
         "publishes to npm and PyPI",
         "creates a GitHub release",
@@ -297,7 +266,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 79
+          "files": 80
         },
         {
           "boundary": "tools",
@@ -312,7 +281,7 @@
         "tests/"
       ],
       "runsCount": 4,
-      "runsMore": 79,
+      "runsMore": 80,
       "sends": [
         "creates a GitHub release",
         "uploads release-assets/* and files named at run time to the release"
@@ -470,11 +439,11 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-17T00:47:11.594Z",
+  "generatedAt": "2027-01-02T05:04:04.732Z",
   "limits": [
     "2 imports could not be resolved: `src/portlight/app/tui/screens/encounter.py` imports `portlight.content.weapons`, which is no module on its import path and no declared dependency, twice.",
     "1 write uses a path built at run time and is not named here.",
-    "2 writes and 130 reads go to a path their caller passes, not to this repository.",
+    "2 writes and 135 reads go to a path their caller passes, not to this repository.",
     "4 writes go to the directory the command is run in (artifacts/) or a path their caller passes, not to this repository.",
     "2 reads go to the directory the command is run in, not to this repository.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
@@ -543,10 +512,10 @@
   "startReason": "This path follows portlight (a command people run, from pyproject.toml) from its entry, since CI runs only tests and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 80,
+  "testFiles": 81,
   "testedBy": {
     "bin": 0,
-    "src": 76,
+    "src": 77,
     "tools": 1
   },
   "testedCodeParts": 3,

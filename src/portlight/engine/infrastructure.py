@@ -213,9 +213,11 @@ def lease_warehouse(
             f"Withdraw goods first."
         )
 
-    # Checks passed — now deactivate the prior lease (if upgrading)
+    # Checks passed — now deactivate the prior lease (if upgrading) and clear its
+    # inventory so lots are moved rather than shared across inactive/active leases.
     if existing:
         existing.active = False
+        existing.inventory.clear()
     captain.silver -= tier_spec.lease_cost
 
     lease = WarehouseLease(
@@ -1107,13 +1109,13 @@ def repay_credit(
 ) -> str | None:
     """Repay credit debt. Returns error or None."""
     credit = _ensure_credit(state)
-    if not credit.active:
+    total_owed = credit.outstanding + credit.interest_accrued
+    if not credit.active and total_owed <= 0:
         return "No credit line"
     if amount <= 0:
         return "Amount must be positive"
 
     # Pay interest first, then principal
-    total_owed = credit.outstanding + credit.interest_accrued
     if total_owed == 0:
         return "No outstanding debt"
     amount = min(amount, total_owed)

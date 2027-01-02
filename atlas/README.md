@@ -1,22 +1,20 @@
 # portlight: how it works
 
-Mapped at 2026-12-17 from commit 821ac96 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 1569cf1 by Atlas 1.28.0.
 
 ## What this is
 
-13 parts, mostly Python (188 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 7 doors; CI, Release and Release Binaries each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run portlight.
+13 parts, mostly Python (189 files), JavaScript (3), CSS (2), TypeScript (2), Astro (1) and shell (1). Work enters through 7 doors; CI, Release and Release Binaries each reach 4 parts, and CI is followed because a pull request goes through it. It publishes to npm and PyPI. It deploys a site to GitHub Pages. People run portlight.
 
-## What changed since 2026-12-08 (bd680f4)
+## What changed since 2026-12-17 (821ac96)
 
-- tests now imports tools.
-- tools/playtest_bridge.py is now read by tests/test_playtest_bridge.py.
-- 4 files added and 8 changed content, across 5 parts.
+Nothing structural changed since 2026-12-17; 1 file added and 13 changed content.
 
 ## What comes in
 
 1. **CI.** On a pull request to main; on a push to main touching 11 paths; or by hand. Runs tests/; checks fuzz/ and src/.
-2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 79 more; checks fuzz/ and src/.
-3. **Release Binaries.** By hand. Runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 79 more; checks fuzz/ and src/.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 80 more; checks fuzz/ and src/.
+3. **Release Binaries.** By hand. Runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 80 more; checks fuzz/ and src/.
 4. **Deploy Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`29 18 * * 1`), Monday at 18:29 UTC; or by hand. Runs no file this map can see.
 6. **portlight** (a command people run, from package.json). Runs bin/portlight.js.
@@ -35,9 +33,9 @@ Mapped at 2026-12-17 from commit 821ac96 by Atlas 1.28.0.
 
 ## The other doors
 
-**Release** runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 79 more, checks fuzz/ and src/, reaches tools, writes to artifacts/balance/balance-report.json and artifacts/balance/balance-report.md, publishes to npm and PyPI, creates a GitHub release, and uploads release-assets/* and files named at run time to the release.
+**Release** runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 80 more, checks fuzz/ and src/, reaches tools, writes to artifacts/balance/balance-report.json and artifacts/balance/balance-report.md, publishes to npm and PyPI, creates a GitHub release, and uploads release-assets/* and files named at run time to the release.
 
-**Release Binaries** runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 79 more, checks fuzz/ and src/, reaches tools, writes to artifacts/balance/balance-report.json and artifacts/balance/balance-report.md, creates a GitHub release, and uploads release-assets/* and files named at run time to the release.
+**Release Binaries** runs src/portlight/app/cli.py, src/portlight/balance/runner.py, src/portlight/stress/invariants.py and 80 more, checks fuzz/ and src/, reaches tools, writes to artifacts/balance/balance-report.json and artifacts/balance/balance-report.md, creates a GitHub release, and uploads release-assets/* and files named at run time to the release.
 
 **Deploy Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -56,10 +54,9 @@ Mapped at 2026-12-17 from commit 821ac96 by Atlas 1.28.0.
 
 ## What tends to change together
 
-- **src/portlight/app/cli.py** and **src/portlight/app/session.py** changed together in 7 of 10 commits, inside the src part.
+- **src/portlight/app/cli.py** and **src/portlight/app/session.py** changed together in 7 of 11 commits, inside the src part.
 - **src/portlight/app/tui/app.py** and **src/portlight/app/tui/screens/dashboard.py** changed together in 5 of 8 commits, inside the src part.
 - **src/portlight/app/cli.py** and **src/portlight/app/tui/screens/encounter.py** changed together in 6 of 10 commits, inside the src part.
-- **src/portlight/app/session.py** and **src/portlight/app/tui/screens/encounter.py** changed together in 5 of 10 commits, inside the src part.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
@@ -104,7 +101,7 @@ Beside the path, src/portlight/app/cli.py also calls src/portlight/engine/ship_s
 
 - 2 imports could not be resolved: `src/portlight/app/tui/screens/encounter.py` imports `portlight.content.weapons`, which is no module on its import path and no declared dependency, twice.
 - 1 write uses a path built at run time and is not named here.
-- 2 writes and 130 reads go to a path their caller passes, not to this repository.
+- 2 writes and 135 reads go to a path their caller passes, not to this repository.
 - 4 writes go to the directory the command is run in (artifacts/) or a path their caller passes, not to this repository.
 - 2 reads go to the directory the command is run in, not to this repository.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.

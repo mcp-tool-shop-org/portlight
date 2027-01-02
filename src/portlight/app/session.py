@@ -60,23 +60,28 @@ from portlight.receipts.models import ReceiptLedger, TradeReceipt
 
 
 def _trim_cargo_to_capacity(cargo: list, capacity: int) -> list[tuple[str, int]]:
-    """Reduce quantity on trailing stacks until used <= capacity.
+    """Reduce quantity on trailing stacks until cargo weight <= capacity.
 
     Pops a CargoItem only when its remainder is 0. Returns (good_id, qty)
     pairs that were jettisoned, last-stack-first.
     """
+    import math
+    from portlight.engine.economy import cargo_weight, item_weight
+
     jettisoned: list[tuple[str, int]] = []
     if capacity < 0:
         capacity = 0
-    while cargo and sum(c.quantity for c in cargo) > capacity:
+    while cargo and cargo_weight(cargo) > capacity + 1e-9:
         last = cargo[-1]
         if last.quantity <= 0:
             cargo.pop()
             continue
-        overflow = sum(c.quantity for c in cargo) - capacity
-        drop = min(last.quantity, overflow)
-        if drop <= 0:
-            break
+        overflow = cargo_weight(cargo) - capacity
+        unit_wt = item_weight(last.good_id, 1)
+        if unit_wt <= 0:
+            cargo.pop()
+            continue
+        drop = min(last.quantity, max(1, math.ceil((overflow - 1e-9) / unit_wt)))
         original_qty = last.quantity
         last.quantity -= drop
         if original_qty > 0 and getattr(last, "cost_basis", 0):
@@ -531,6 +536,9 @@ class GameSession:
             return False
         self.world, self.ledger, self.board, self.infra, self.campaign, self.narrative = result
         self._rng = random.Random(self.world.seed + self.world.day)
+        if self.world.rng_state is not None:
+            ver, internal, gauss_next = self.world.rng_state
+            self._rng.setstate((ver, tuple(internal), gauss_next))
         self._trade_seq = len(self.ledger.receipts)
         # Recalculate prices for all ports (handles migrated slots with price=0)
         for port in self.world.ports.values():
@@ -548,6 +556,8 @@ class GameSession:
         if self.world:
             # Clamp silver to non-negative (infrastructure/wage deductions can overshoot)
             self.world.captain.silver = max(0, self.world.captain.silver)
+            ver, internal, gauss_next = self._rng.getstate()
+            self.world.rng_state = [ver, list(internal), gauss_next]
             save_game(self.world, self.ledger, self.board, self.infra, self.campaign, self.narrative, self.base_path, slot=self.slot)
 
     def _recalc(self, port) -> None:
@@ -605,20 +615,21 @@ class GameSession:
         flood_before = slot.flood_penalty if slot else 0.0
         stock_target = slot.stock_target if slot else 50
 
-        # Snapshot cargo provenance before sell (sell may remove the item)
-        # Note: if cargo_item is None, execute_sell will return an error string
-        # so the provenance defaults below are never reached by check_delivery.
-        cargo_item = next((c for c in self.world.captain.cargo if c.good_id == good_id), None)
-        cargo_source_port = cargo_item.acquired_port if cargo_item else ""
-        cargo_source_region = cargo_item.acquired_region if cargo_item else ""
-
-        result = execute_sell(self.world.captain, port, good_id, qty, self._trade_seq)
+        sold_slices: list = []
+        result = execute_sell(
+            self.world.captain, port, good_id, qty,
+            seq=self._trade_seq,
+            consumed_slices=sold_slices,
+        )
         if isinstance(result, TradeReceipt):
             self.ledger.append(result)
             self._trade_seq += 1
 
-            # Compute margin for reputation
-            cost_basis = self._estimate_cost_basis(good_id, result.quantity)
+            # Compute margin from the exact FIFO lots consumed by this sale
+            if sold_slices:
+                cost_basis = sum(sl.cost_basis for sl in sold_slices)
+            else:
+                cost_basis = self._estimate_cost_basis(good_id, result.quantity)
             revenue = result.total_price
             margin_pct = ((revenue - cost_basis) / max(cost_basis, 1)) * 100 if cost_basis > 0 else 50.0
 
@@ -642,11 +653,13 @@ class GameSession:
                 is_sell=True,
             )
 
-            # Check contract delivery (uses pre-sell provenance snapshot)
-            credited = check_delivery(
-                self.board, port.id, good_id, result.quantity,
-                cargo_source_port, cargo_source_region,
-            )
+            # Check contract delivery per consumed FIFO slice to preserve lot provenance
+            credited = []
+            for sl in sold_slices:
+                credited.extend(check_delivery(
+                    self.board, port.id, good_id, sl.quantity,
+                    sl.acquired_port, sl.acquired_region,
+                ))
             # Resolve any completed contracts
             if credited:
                 outcomes = resolve_completed(self.board, self.world.day)
@@ -1177,7 +1190,33 @@ class GameSession:
             return "No ship"
         for i, inst in enumerate(ship.upgrades):
             if inst.upgrade_id == upgrade_id:
+                from portlight.content.upgrades import UPGRADES
+                from portlight.engine.economy import cargo_weight
+                from portlight.engine.ship_stats import (
+                    resolve_cargo_capacity,
+                    resolve_crew_max,
+                    resolve_hull_max,
+                )
+                tmpl = UPGRADES.get(upgrade_id)
+                if tmpl:
+                    if tmpl.cargo_bonus > 0:
+                        new_cap = resolve_cargo_capacity(ship, UPGRADES) - tmpl.cargo_bonus
+                        used_wt = cargo_weight(self.world.captain.cargo)
+                        if used_wt > new_cap + 1e-9:
+                            return (
+                                f"Cannot remove {tmpl.name}: cargo weight ({used_wt:g}) "
+                                f"exceeds remaining capacity ({new_cap}). Unload cargo first."
+                            )
+                    if tmpl.crew_max_bonus > 0:
+                        new_crew_max = resolve_crew_max(ship, UPGRADES) - tmpl.crew_max_bonus
+                        if ship.crew > new_crew_max:
+                            return (
+                                f"Cannot remove {tmpl.name}: crew ({ship.crew}) "
+                                f"exceeds remaining capacity ({new_crew_max}). Dismiss crew first."
+                            )
                 ship.upgrades.pop(i)
+                if tmpl and tmpl.hull_max_bonus > 0:
+                    ship.hull = min(ship.hull, resolve_hull_max(ship, UPGRADES))
                 self._save()
                 return None
         return f"Upgrade not installed: {upgrade_id}"
@@ -1281,6 +1320,8 @@ class GameSession:
         ship = self.world.captain.ship
         if not ship:
             return "No ship"
+        if count <= 0:
+            return "Count must be positive"
         from portlight.content.upgrades import UPGRADES as _UPG
         from portlight.engine.ship_stats import resolve_crew_max
         eff_crew_max = resolve_crew_max(ship, _UPG)
@@ -1365,16 +1406,29 @@ class GameSession:
             if result.provisions_gained > 0:
                 self.captain.provisions += result.provisions_gained
             if result.pelts_gained > 0:
-                existing = next((c for c in self.captain.cargo if c.good_id == "pelts"), None)
-                if existing:
-                    existing.quantity += result.pelts_gained
-                else:
-                    acquired_port = self.current_port.id if self.current_port else ""
-                    self.captain.cargo.append(CargoItem(
-                        good_id="pelts", quantity=result.pelts_gained,
-                        cost_basis=0, acquired_port=acquired_port,
-                        acquired_region="", acquired_day=self.captain.day,
-                    ))
+                pelts_to_add = result.pelts_gained
+                if self.captain.ship is not None:
+                    from portlight.content.upgrades import UPGRADES as _UPG
+                    from portlight.engine.economy import cargo_weight, item_weight
+                    from portlight.engine.ship_stats import resolve_cargo_capacity
+                    cap = resolve_cargo_capacity(self.captain.ship, _UPG)
+                    used = cargo_weight(self.captain.cargo)
+                    unit_wt = item_weight("pelts", 1)
+                    if unit_wt > 0:
+                        max_pelts = max(0, int((cap - used + 1e-9) // unit_wt))
+                        pelts_to_add = min(pelts_to_add, max_pelts)
+                result.pelts_gained = pelts_to_add
+                if pelts_to_add > 0:
+                    existing = next((c for c in self.captain.cargo if c.good_id == "pelts"), None)
+                    if existing:
+                        existing.quantity += pelts_to_add
+                    else:
+                        acquired_port = self.current_port.id if self.current_port else ""
+                        self.captain.cargo.append(CargoItem(
+                            good_id="pelts", quantity=pelts_to_add,
+                            cost_basis=0, acquired_port=acquired_port,
+                            acquired_region="", acquired_day=self.captain.day,
+                        ))
             if result.silver_gained > 0:
                 self.captain.silver += result.silver_gained
 
@@ -1563,6 +1617,8 @@ class GameSession:
         ship = self.world.captain.ship
         if not ship:
             return "No ship"
+        if count <= 0:
+            return "Count must be positive"
 
         from portlight.engine.models import CrewRole
         try:

@@ -606,6 +606,8 @@ def depart(world: "WorldState", destination_id: str, defer_fee: bool = False) ->
     captain = world.captain
     if captain.ship is None:
         return "No ship"
+    if captain.ship.hull <= 0:
+        return "Ship hull is at 0 — repair at dry dock before sailing."
     if world.voyage and world.voyage.status == VoyageStatus.AT_SEA:
         return "Already at sea"
 
@@ -650,9 +652,9 @@ def depart(world: "WorldState", destination_id: str, defer_fee: bool = False) ->
         else:
             captain.silver -= fee
 
-    # Convoy: fleet ships at this port join the voyage
+    # Convoy: seaworthy fleet ships at this port join the voyage
     for owned in captain.fleet:
-        if owned.docked_port_id == current_port_id:
+        if owned.docked_port_id == current_port_id and owned.ship.hull > 0:
             owned.docked_port_id = ""  # in transit
 
     voyage = VoyageState(

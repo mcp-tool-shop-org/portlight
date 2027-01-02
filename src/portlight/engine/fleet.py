@@ -104,6 +104,9 @@ def transfer_cargo(
     from portlight.content.upgrades import UPGRADES
     from portlight.engine.ship_stats import resolve_cargo_capacity
 
+    if qty <= 0:
+        return "Quantity must be positive"
+
     # Resolve source and destination (flagship or fleet entry)
     def _find_ship(name: str) -> tuple[Ship, list[CargoItem], str] | None:
         """Returns (ship, cargo_list, location) or None."""
